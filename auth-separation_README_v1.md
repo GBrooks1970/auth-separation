@@ -141,21 +141,26 @@ npm run verify
 | `npm run lint:asyncapi` | The AsyncAPI 3.0 event contract | `@asyncapi/parser` |
 | `npm run lint:gherkin` | The Gherkin acceptance criteria | `@cucumber/gherkin` |
 | `npm run lint:secrets` | Every tracked file, for committed credentials | in-repo, `git ls-files` |
-| `npm run lint:kanban` | The committed Kanban board against a fresh generation | `portfolio-kanban-generator` drift-gate (`--check`) |
+| `npm run lint:kanban` | The committed Kanban board against a fresh generation | `portfolio-kanban-generator` (`1.0.0`, exact `devDependency`) drift-gate (`--check`) |
 | `npm run lint:kanban-content` | Ticket content against the decisions that amend it | in-repo, declared-amendment check |
+| `npm run test:scripts` | Negative-control tests proving every verdict script fails closed | in-repo, Node built-in `node:test` (`scripts/__tests__/lint-scripts.test.mjs`) |
+
+Dependency security across both npm and all seven `.NET 9` projects is checked locally via `npm run audit:deps`
+and weekly in `.github/workflows/dependency-audit.yml` (see [`docs/dependency-audit-policy.md`](docs/dependency-audit-policy.md)).
 
 Structural errors fail the gate. Style warnings are reported but tolerated: the specifications are this
 project's reviewed deliverable and are not reshaped to satisfy a linter's house style. The same command
 runs in CI on every push and pull request.
 
-`npm run verify` validates specifications only. Building the generated stubs is a **second, separate CI
-lane** (`Build and test services`) running `dotnet build`, `dotnet test` and `npm run lint:generated` on
-C# / .NET 9 — the stack chosen in [`docs/adr/0006-implementation-stack-dotnet.md`](docs/adr/0006-implementation-stack-dotnet.md).
-Only `Validate specifications` gates merges.
+`npm run verify` validates specifications, board parity and verdict scripts only (all seven legs run offline
+after `npm ci`). Building the generated stubs is a **second, separate CI lane** (`Build and test services`)
+running `dotnet build`, `dotnet test`, `npm run lint:generated` and stub publication (`authn-stub`, `authz-stub`,
+`userinfo-stub`) on C# / .NET 9 — the stack chosen in [`docs/adr/0006-implementation-stack-dotnet.md`](docs/adr/0006-implementation-stack-dotnet.md).
+Only `Validate specifications` gates merges (`AS-10`).
 
-`npm run lint:generated` regenerates every stub and fails if anything differs from what is committed. It
-is how "generated files are never hand-edited" is **enforced** rather than asserted: reviewing a diff
-cannot distinguish a regenerated file from an edited one.
+`npm run lint:generated` regenerates every stub and **reports** any difference from what is committed in
+`Build and test services` (CI-reported, not merge-blocking per `AS-10`): reviewing a diff cannot distinguish
+a regenerated file from an edited one.
 
 **Before changing anything in this repository, read [`docs/project-contract.md`](docs/project-contract.md)** —
 the gates that must pass, the norms that must hold, and the toolchain pins that each cost time to discover.
@@ -187,12 +192,13 @@ contracts, and compliance scope, never vendors, keys, or real hostnames.
 
 ## Project tracking
 
-Outstanding work lives in [`docs/backlog.md`](docs/backlog.md), which is the source of truth for **status**.
-`auth-separation_implementation-kanban_v1.html` remains the source of truth for **ticket content** —
-descriptions, acceptance criteria, and the dependency graph behind all 51 tickets.
+Outstanding work lives in [`docs/backlog.md`](docs/backlog.md), which is the source of truth for **status**
+and ticket headers (including phase and `blockedBy` dependencies). [`docs/kanban-content.json`](docs/kanban-content.json)
+is the source of truth for **ticket content** — descriptions, acceptance criteria, spec rationale and assignee
+metadata.
 
-The board's own status fields are **generated from those two**, not authored: mark a ticket Done in the
-backlog, then run
+`auth-separation_implementation-kanban_v1.html` is **generated from those two** and never hand-edited: mark a
+ticket Done in the backlog (or update its body in `docs/kanban-content.json`), then run
 
 ```bash
 npm run kanban:sync

@@ -70,3 +70,10 @@ document a human has reviewed.
   interpreting acceptance criteria by intent rather than letter. That is defensible where the intent
   is unambiguous — "the specs are linted and a broken one blocks merge" — and it is why criterion 4,
   where intent and standing decision genuinely conflict, is called out rather than reinterpreted away.
+
+## Erratum (2026-12-21, `AS-11`)
+
+The original prose above described the 25 Redocly warnings as "`operation-4xx-response` and description
+rules". Live Redocly `lint --format=summary` output confirms the exact categories are `22
+operation-4xx-response`, `2 info-license` (AuthZ and User Info), and `1 info-license-strict` (AuthN),
+with zero description-rule warnings. The decision and warning count (`25`) are unchanged.

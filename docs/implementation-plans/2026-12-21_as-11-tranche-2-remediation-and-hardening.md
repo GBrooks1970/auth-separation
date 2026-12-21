@@ -1,7 +1,7 @@
 ---
 version: 1
 created: 2026-12-21T16:46Z
-updated: 2026-12-21T22:45Z
+updated: 2026-12-21T23:16Z
 project: auth-separation
 type: implementation-plan
 item: AS-11
@@ -298,4 +298,22 @@ Verbatim owner decision:
 
 ## Outcome
 
-Pending authorised implementation and verified delivery.
+### Local implementation and verification on 2026-12-21 (pending PR CI and owner merge)
+
+Status remains `in-progress` (`delivered: in-progress`) pending hosted PR CI and explicit owner merge authority.
+
+  - **Commits on `maint/as-11-tranche-2-remediation` (from `main@a421bea`):**
+      - `d693fa3` -- Owner approval record for `AS-11 v1` and `_index.md` update (committed first before any code, spec, workflow, or lockfile edit).
+      - `def1a72` -- Isolated dependency and lockfile pin (`"portfolio-kanban-generator": "1.0.0"` via local `generate-kanban`, non-forcing `npm audit fix` clearing all 3 high advisories with `0` `semver` entries, removal of unused `coverlet.collector`).
+      - `7878b47` -- `XPS-01` D6 weekly audit automation (`scripts/check-dotnet-audit.mjs`, `npm run audit:deps`, `docs/dependency-audit-policy.md`, `.github/workflows/dependency-audit.yml`).
+      - `a802362` -- `AS-C1` / `R-07` verdict-script hardening across all six scripts and 17-test zero-dependency suite `scripts/__tests__/lint-scripts.test.mjs` (`npm run test:scripts`, 7th leg of `npm run verify`).
+      - `b844248` -- `R-01` / `R-05` / `R-09` NSwag `generateOptionalPropertiesAsNullable: true`, AuthZ `PolicyDefinition.subjects.items` XOR refinement (`info.version` `1.0.0 -> 1.1.0`), full 6-file stub regeneration, expanded `Contract.cs` and `DtoFidelityTests.cs`, User Info `IActionFilter` route-precedence proof (`GetOwnProfile` vs `GetProfile`), docstring fixes, and HTTP `using` disposal.
+      - `87cb86f` -- `R-08` / `R-09` CI/Pages SHA pinning, timeouts, concurrency, deduplicated `dotnet tool restore`, publication of all three stubs (`authn-stub`, `authz-stub`, `userinfo-stub`), and `.gitignore` additions.
+      - Documentation reconciliation (`docs/backlog.md` v22, companion docs, dated errata/amendments in `ADR-0003`/`0004`/`0006`), implementation log (`docs/implementation-logs/2026-12-21_as-11-tranche-2-remediation-and-hardening.md`), and walkthrough (`docs/walkthroughs/2026-12-21_as-11-tranche-2-remediation.md`).
+  - **Local empirical checks (Windows, Node v24.18.0, npm 11.16.0, .NET 9.0.321, NSwag 14.7.1):**
+      - `SCARF_ANALYTICS=false npm ci`: exit `0` (`172` packages).
+      - `npm audit --package-lock-only --omit=dev`: `0` vulnerabilities; `npm audit --package-lock-only`: `0` vulnerabilities (`0` `semver`); `npm run audit:deps`: `0` npm prod, `0` npm high+ dev, `7` `.NET 9` projects clean.
+      - `npm_config_offline=true npm run verify` (empty temporary cache): exit `0` across all 7 legs (`0` Redocly errors / `25` warnings, `4` AsyncAPI channels / `5` operations, `21` Gherkin scenarios / `7` files, `0` secrets across `106` tracked files, Kanban in sync `5 Done / 46 Parked` with byte-identical HTML, `1` declared ADR amendment consistent, `17/17` script tests passing).
+      - `dotnet test AuthSeparation.sln`: `112/112` passed, `0` skipped (`40` AuthN, `42` AuthZ, `30` User Info; pre-fix Control 6 failed `8/112` as expected).
+      - `npm run lint:generated`: exit `0` (`services/*/src/*/Generated/: in step with the specifications.`).
+  - **Outstanding:** Hosted PR CI verification, explicit owner merge decision, post-merge status transition to `implemented`, and portfolio root handover `v8` + `portfolio-prompts/registry.yml` follow-up.

@@ -19,10 +19,10 @@ repository either explains them, validates them, or is generated from them.
 - **The version is encoded in the filename.** Backwards-compatible additions bump `info.version`
   in place; a breaking change needs a new versioned filename and a coordinated update to every
   dependent spec.
-- Style warnings from the linters are tolerated deliberately (25 at the time of writing, all
-  `operation-4xx-response` and description rules). These specifications are the reviewed
-  deliverable and are not reshaped to satisfy a linter's house style. **Structural errors fail the
-  gate.**
+- Style warnings from the linters are tolerated deliberately (25 across the three OpenAPI contracts:
+  `22 operation-4xx-response`, `2 info-license`, and `1 info-license-strict` — zero description
+  rules). These specifications are the reviewed deliverable and are not reshaped to satisfy a
+  linter's house style. **Structural errors fail the gate.**
 
 ## Validation
 

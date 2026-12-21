@@ -139,3 +139,19 @@ dotnet nswag openapi2cscontroller \
   /ControllerStyle:Abstract /UseActionResultType:true \
   /output:<generated file>
 ```
+
+## Errata and `AS-11` refinements (2026-12-21)
+
+- **AuthN object-schema count:** The original 2026-08-15 spike table above wrote `17/17 object schemas`.
+  AuthN declares `21` named schemas minus `3` scalar aliases (`LoginIdentifier`, `Password`, `UserId`),
+  which equals **`18` object schemas** (all 18 verified property-for-property).
+- **Optional value-type nullability (`generateOptionalPropertiesAsNullable: true`):** Enabled across all
+  three `services/*/nswag.json` configurations under `AS-11` so all 16 optional value-type properties
+  (`Guid?`, `int?`, `bool?`, `DateTimeOffset?`) omit absent fields cleanly instead of serialising
+  sentinel defaults.
+- **AuthZ `PolicyDefinition.subjects.items` refinement (`info.version` `1.0.0 -> 1.1.0`):** NSwag `14.7.1`
+  collapsed the original `oneOf` inline union into a required `Guid User_id` and dropped `role_key`.
+  Under `AS-11` (Decision `D2` option `(a)`), `PolicyDefinition.subjects.items` was refined in place with
+  outer `properties` (`user_id`, `role_key`) plus equivalent `anyOf` + `not` XOR constraints, preserving
+  all `17` named AuthZ schemas and `0` extra Redocly warnings while emitting `Subjects` with both
+  `Guid? User_id` and `string Role_key`.

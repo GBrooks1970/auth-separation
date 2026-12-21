@@ -18,15 +18,18 @@ API specifications. Without it they read as three unrelated documents rather tha
 All must pass. They are separate on purpose — see "Why the gates are separate" below.
 
 ```bash
-npm run verify                    # six legs: the specifications and the board
-dotnet test AuthSeparation.sln    # builds all three stubs and runs 101 tests
-npm run lint:generated            # regenerates and fails if anything drifted
+npm run verify                    # seven legs: specifications, board and script negative controls
+dotnet test AuthSeparation.sln    # builds all three stubs and runs 112 tests
+npm run lint:generated            # regenerates and reports any drift (CI-reported, not merge-blocking)
+npm run audit:deps                # fail-closed npm lockfile + 7-project .NET NuGet vulnerability audit
 ```
 
 Only **`Validate specifications`** gates merges: the `main` ruleset pins that check by name. The
-`Build and test services` lane runs `dotnet test` and `npm run lint:generated` and publishes a build
-artefact, but is **not** a required check — promoting it is repository administration and an owner
-decision that has not been taken.
+`Build and test services` lane runs `dotnet test` and `npm run lint:generated` and publishes all three
+stub artefacts (`authn-stub`, `authz-stub`, `userinfo-stub`), but is **not** a required check — promoting
+it is repository administration and an owner decision that has not been taken (`AS-10`). Weekly and
+dependency-PR vulnerability auditing runs in `.github/workflows/dependency-audit.yml` per
+[`dependency-audit-policy.md`](dependency-audit-policy.md).
 
 ### Why the gates are separate
 
@@ -41,8 +44,9 @@ tidiness preference.
 1. **The specifications are the source of truth.** If a stub is wrong, the contract is wrong: fix the
    specification and regenerate.
 2. **Generated stubs are never hand-edited.** The easiest rule in this project to break, and the one
-   `npm run lint:generated` exists to enforce — review cannot tell a regenerated file from an edited one.
-   Everything under `services/*/src/*/Generated/` is output.
+   `npm run lint:generated` exists to surface (CI-reported in `Build and test services`, not merge-blocking
+   per `AS-10`) — review cannot tell a regenerated file from an edited one. Everything under
+   `services/*/src/*/Generated/` is output.
 3. **The AsyncAPI events are the only sanctioned cross-service channel.** No direct calls between the
    three services beyond what the OpenAPI contracts permit.
 4. **No shared database.** Each service owns its own store; the decision audit log is separated from
@@ -85,6 +89,7 @@ Each of these cost real time to discover. None is optional.
 | `global.json` pins the SDK to the 9.x line | The GitHub runner ships .NET 10 beside the 9.0.x `setup-dotnet` installs, so the NSwag tool resolved its `net10.0` asset and refused the config's `Net90` runtime |
 | `Microsoft.AspNetCore.Mvc.NewtonsoftJson` at `9.0.*` | A bare `dotnet add package` resolves 10.0.x, which is `net10.0`-only and fails `NU1202`. The package is required, not optional: generated DTOs carry Newtonsoft attributes |
 | `generateOptionalParameters: true` in every `nswag.json` | Without it NSwag emits optional parameters before required ones in spec order, which does not compile (`CS1737`) |
+| `generateOptionalPropertiesAsNullable: true` in every `nswag.json` | Without it NSwag generates optional value-type DTO properties (`Guid`, `int`, `bool`, `DateTimeOffset`) as non-nullable with `Required.DisallowNull`, causing absent fields to serialise sentinel defaults (`AS-11`) |
 | `*.cs text eol=lf` in `.gitattributes` | NSwag writes CRLF on Windows and LF on the runner; without normalisation the drift gate fails on platform rather than content |
 
 **A trap in `nswag.json` itself:** NSwag resolves the `documentGenerator` input path against the **working
@@ -97,8 +102,9 @@ path and still reports success.
 | Artefact | Location |
 |---|---|
 | Decisions | [`adr/`](adr/) — six ADRs; `0005` and `0006` govern everything |
-| Ticket status | [`backlog.md`](backlog.md) |
-| Ticket content | `auth-separation_implementation-kanban_v1.html` (opens offline) |
+| Ticket status & headers | [`backlog.md`](backlog.md) |
+| Ticket content | [`kanban-content.json`](kanban-content.json) (`auth-separation_implementation-kanban_v1.html` is the generated offline view) |
+| Dependency audit policy | [`dependency-audit-policy.md`](dependency-audit-policy.md) |
 | Handovers | `session-notes/` at the **portfolio root** — a separate repository |
 | Worklist | `worklist-archive/` at the portfolio root, retired on closure |
 
