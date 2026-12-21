@@ -2,7 +2,12 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
 using AuthSeparation.Testing;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Controllers;
+using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace AuthSeparation.UserInfo.Tests;
 
@@ -22,6 +27,23 @@ public sealed class StubServesContractTests : IClassFixture<WebApplicationFactor
 
     public StubServesContractTests(WebApplicationFactory<Program> factory) => _factory = factory;
 
+    private sealed class ActionNameProbe : IActionFilter
+    {
+        public string? LastActionName { get; private set; }
+
+        public void OnActionExecuting(ActionExecutingContext context)
+        {
+            if (context.ActionDescriptor is ControllerActionDescriptor descriptor)
+            {
+                LastActionName = descriptor.ActionName;
+            }
+        }
+
+        public void OnActionExecuted(ActionExecutedContext context)
+        {
+        }
+    }
+
     public static TheoryData<string, string> ContractOperations()
     {
         var data = new TheoryData<string, string>();
@@ -37,8 +59,8 @@ public sealed class StubServesContractTests : IClassFixture<WebApplicationFactor
     [MemberData(nameof(ContractOperations))]
     public async Task Every_contract_operation_is_routed_and_returns_501(string method, string path)
     {
-        var client = _factory.CreateClient();
-        var request = new HttpRequestMessage(new HttpMethod(method), Spec.BasePath + path);
+        using var client = _factory.CreateClient();
+        using var request = new HttpRequestMessage(new HttpMethod(method), Spec.BasePath + path);
 
         if (method is "POST" or "PUT" or "PATCH")
         {
@@ -46,7 +68,7 @@ public sealed class StubServesContractTests : IClassFixture<WebApplicationFactor
             request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
         }
 
-        var response = await client.SendAsync(request);
+        using var response = await client.SendAsync(request);
 
         Assert.Equal(HttpStatusCode.NotImplemented, response.StatusCode);
     }
@@ -77,17 +99,37 @@ public sealed class StubServesContractTests : IClassFixture<WebApplicationFactor
     {
         // This contract is the only one of the three with overlapping routes:
         // "users/me" and "users/{userId}" both match GET /v1/users/me, and NSwag
-        // emits no route constraint that would separate them. ASP.NET Core prefers
-        // the literal segment, so this resolves rather than throwing
-        // AmbiguousMatchException — a 500 here, not a 501, would be the symptom.
-        //
-        // Worth pinning: nothing in the generated output states this, and it is
-        // decided by routing precedence rather than by anything in the contract.
-        var client = _factory.CreateClient();
+        // emits no route constraint that would separate them. Both actions return
+        // 501, so checking HTTP status alone cannot distinguish GetOwnProfile from
+        // GetProfile. A test-only IActionFilter probe verifies the literal route
+        // actually dispatches to GetOwnProfile without modifying Program.cs.
+        var probe = new ActionNameProbe();
+        using var factory = _factory.WithWebHostBuilder(builder =>
+            builder.ConfigureTestServices(services =>
+                services.Configure<MvcOptions>(options => options.Filters.Add(probe))));
+        using var client = factory.CreateClient();
 
-        var response = await client.GetAsync(Spec.BasePath + "/users/me");
+        using var response = await client.GetAsync(Spec.BasePath + "/users/me");
 
         Assert.Equal(HttpStatusCode.NotImplemented, response.StatusCode);
+        Assert.Equal(nameof(Generated.UserInfoController.GetOwnProfile), probe.LastActionName);
+    }
+
+    [Fact]
+    public async Task A_non_guid_users_segment_routes_to_GetProfile_not_GetOwnProfile()
+    {
+        // Contrast control proving ActionNameProbe distinguishes the two overlapping
+        // routes rather than always reporting GetOwnProfile.
+        var probe = new ActionNameProbe();
+        using var factory = _factory.WithWebHostBuilder(builder =>
+            builder.ConfigureTestServices(services =>
+                services.Configure<MvcOptions>(options => options.Filters.Add(probe))));
+        using var client = factory.CreateClient();
+
+        using var response = await client.GetAsync(Spec.BasePath + "/users/not-a-guid");
+
+        Assert.Equal(HttpStatusCode.NotImplemented, response.StatusCode);
+        Assert.Equal(nameof(Generated.UserInfoController.GetProfile), probe.LastActionName);
     }
 
     [Fact]
@@ -96,9 +138,8 @@ public sealed class StubServesContractTests : IClassFixture<WebApplicationFactor
         // The templated route defines GET only. A DELETE against it must not fall
         // through to "users/me"'s delete, which is a different operation entirely
         // (account deletion). 405 is the router refusing, which is what we want.
-        var client = _factory.CreateClient();
-
-        var response = await client.DeleteAsync(Spec.BasePath + "/users/00000000-0000-0000-0000-000000000000");
+        using var client = _factory.CreateClient();
+        using var response = await client.DeleteAsync(Spec.BasePath + "/users/00000000-0000-0000-0000-000000000000");
 
         Assert.Equal(HttpStatusCode.MethodNotAllowed, response.StatusCode);
     }
@@ -108,9 +149,8 @@ public sealed class StubServesContractTests : IClassFixture<WebApplicationFactor
     {
         // The stub must serve the contract, not everything. "/profile" is the path
         // habit suggests; the contract says "/users/me".
-        var client = _factory.CreateClient();
-
-        var response = await client.GetAsync(Spec.BasePath + "/profile");
+        using var client = _factory.CreateClient();
+        using var response = await client.GetAsync(Spec.BasePath + "/profile");
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }

@@ -16,61 +16,61 @@ namespace AuthSeparation.UserInfo.Generated
     [System.CodeDom.Compiler.GeneratedCode("generate-stub-impl.mjs", "1.0.0")]
     public class UserInfoController : UserInfoControllerBase
     {
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<Profile>> GetOwnProfile()
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<Profile>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<Profile>> UpdateOwnProfile(ProfilePatch body)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<Profile>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<Response>> RequestAccountDeletion()
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<Response>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<Profile>> GetProfile(System.Guid userId)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<Profile>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<Preferences>> GetOwnPreferences()
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<Preferences>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<Preferences>> ReplaceOwnPreferences(Preferences body)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<Preferences>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<Response2>> ListOwnConsents()
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<Response2>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<ConsentGrant>> GrantConsent(ConsentGrantRequest body)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<ConsentGrant>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> WithdrawConsent(string consentKey)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.IActionResult>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<Response3>> RequestDataExport()
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<Response3>>(StatusCode(501));

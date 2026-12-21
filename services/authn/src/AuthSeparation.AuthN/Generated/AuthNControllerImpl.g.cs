@@ -16,73 +16,73 @@ namespace AuthSeparation.AuthN.Generated
     [System.CodeDom.Compiler.GeneratedCode("generate-stub-impl.mjs", "1.0.0")]
     public class AuthNController : AuthNControllerBase
     {
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<Jwks>> GetJwks()
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<Jwks>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<RegistrationResponse>> RegisterUser(RegistrationRequest body)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<RegistrationResponse>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<TokenPair>> CreateSession(LoginRequest body)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<TokenPair>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> DeleteSession()
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.IActionResult>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<TokenPair>> RefreshSession(RefreshRequest body)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<TokenPair>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<IntrospectionResponse>> IntrospectToken(IntrospectionRequest body)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<IntrospectionResponse>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MfaEnrolmentResponse>> BeginMfaEnrolment(MfaEnrolmentRequest body)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<MfaEnrolmentResponse>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> VerifyMfaEnrolment(MfaVerifyRequest body)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.IActionResult>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<TokenPair>> SubmitMfaChallenge(MfaChallengeSubmission body)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.ActionResult<TokenPair>>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ChangePassword(PasswordChangeRequest body)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.IActionResult>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> InitiatePasswordReset(PasswordResetInitiationRequest body)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.IActionResult>(StatusCode(501));
         }
 
-        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ConfirmPasswordReset(PasswordResetConfirmationRequest body)
         {
             return System.Threading.Tasks.Task.FromResult<Microsoft.AspNetCore.Mvc.IActionResult>(StatusCode(501));

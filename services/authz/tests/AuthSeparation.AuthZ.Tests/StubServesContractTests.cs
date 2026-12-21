@@ -12,11 +12,12 @@ namespace AuthSeparation.AuthZ.Tests;
 /// specification without regenerating the stub fails here rather than passing
 /// unnoticed.
 ///
-/// Unlike AuthN, this contract has **templated paths** — `/roles/{roleKey}`,
+/// Unlike AuthN, this contract has **templated paths** -- `/roles/{roleKey}`,
 /// `/users/{userId}/roles` and `/users/{userId}/roles/{roleKey}`. The shared
-/// <see cref="Contract"/> fills them from the parameter schemas, which matters for
-/// `userId`: it generates as a `System.Guid`, so a segment that does not parse as
-/// one never reaches the action at all.
+/// <see cref="Contract"/> fills them from the parameter schemas, supplying a valid
+/// UUID for `userId` so model binding receives a parsed `System.Guid` rather than
+/// falling back to `default(Guid)` (NSwag omits `:guid` route constraints; see
+/// <see cref="A_path_parameter_of_the_wrong_type_still_reaches_the_stub"/>).
 /// </summary>
 public sealed class StubServesContractTests : IClassFixture<WebApplicationFactory<Program>>
 {
@@ -41,8 +42,8 @@ public sealed class StubServesContractTests : IClassFixture<WebApplicationFactor
     [MemberData(nameof(ContractOperations))]
     public async Task Every_contract_operation_is_routed_and_returns_501(string method, string path)
     {
-        var client = _factory.CreateClient();
-        var request = new HttpRequestMessage(new HttpMethod(method), Spec.BasePath + path);
+        using var client = _factory.CreateClient();
+        using var request = new HttpRequestMessage(new HttpMethod(method), Spec.BasePath + path);
 
         if (method is "POST" or "PUT" or "PATCH")
         {
@@ -50,7 +51,7 @@ public sealed class StubServesContractTests : IClassFixture<WebApplicationFactor
             request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
         }
 
-        var response = await client.SendAsync(request);
+        using var response = await client.SendAsync(request);
 
         Assert.Equal(HttpStatusCode.NotImplemented, response.StatusCode);
     }
@@ -60,7 +61,7 @@ public sealed class StubServesContractTests : IClassFixture<WebApplicationFactor
     {
         // Without this, a bug that quietly dropped the templated operations would
         // leave the theory above passing on a smaller set. Three of the nine paths
-        // carry parameters, and they are the shape AuthN never tested — but they
+        // carry parameters, and they are the shape AuthN never tested -- but they
         // carry six of the fourteen operations between them, which is the number
         // that matters here.
         var templated = Spec.Operations().Where(o => o.Path.Contains('{')).ToArray();
@@ -83,9 +84,9 @@ public sealed class StubServesContractTests : IClassFixture<WebApplicationFactor
         // The stub must serve the contract, not everything. `/check` is the path
         // habit suggests for a decision endpoint; the contract says
         // `/decisions/check`.
-        var client = _factory.CreateClient();
-
-        var response = await client.PostAsync(Spec.BasePath + "/check", new StringContent(string.Empty));
+        using var client = _factory.CreateClient();
+        using var content = new StringContent(string.Empty);
+        using var response = await client.PostAsync(Spec.BasePath + "/check", content);
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
@@ -103,12 +104,11 @@ public sealed class StubServesContractTests : IClassFixture<WebApplicationFactor
         //
         // That is correct for this slice, not a defect. Rejecting it would be
         // request validation, which `ADR-0005` puts out of scope along with
-        // everything else behind the stub — and adding `[ApiController]` to buy it
+        // everything else behind the stub -- and adding `[ApiController]` to buy it
         // would change what the stub does rather than what it validates. Asserted
         // so that if a future decision changes it, the change is deliberate.
-        var client = _factory.CreateClient();
-
-        var response = await client.GetAsync(Spec.BasePath + "/users/not-a-guid/roles");
+        using var client = _factory.CreateClient();
+        using var response = await client.GetAsync(Spec.BasePath + "/users/not-a-guid/roles");
 
         Assert.Equal(HttpStatusCode.NotImplemented, response.StatusCode);
     }

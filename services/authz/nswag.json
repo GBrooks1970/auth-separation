@@ -16,6 +16,7 @@
       "generateClientInterfaces": false,
       "generateDtoTypes": true,
       "generateOptionalParameters": true,
+      "generateOptionalPropertiesAsNullable": true,
       "output": "src/AuthSeparation.AuthZ/Generated/AuthZController.g.cs"
     }
   }
