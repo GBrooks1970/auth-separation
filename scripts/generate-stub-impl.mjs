@@ -8,85 +8,92 @@
  * hand would put twelve hand-authored overrides of a generated signature into the
  * stub, and `AUTH-020` criterion 4 says generated files are never hand-edited.
  * The signatures transform mechanically, so this derives the subclass from them
- * instead — the whole stub stays generated, and the same command serves
+ * instead -- the whole stub stays generated, and the same command serves
  * `AUTH-021` and `AUTH-022` without repeating the work (ADR-0006, operational
  * finding 4).
  *
  * It reads only what NSwag wrote: the abstract signatures and the base class
- * name. It deliberately does NOT reproduce the routing attributes — those are
+ * name. It deliberately does NOT reproduce the routing attributes -- those are
  * inherited from the base class, and copying them would be a second, divergable
  * source for the route table.
  *
  * Usage: node scripts/generate-stub-impl.mjs <generated-controller.cs> <output.cs>
  */
+import { realpathSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-const [input, output] = process.argv.slice(2);
-if (!input || !output) {
-  console.error('Usage: node scripts/generate-stub-impl.mjs <generated-controller.cs> <output.cs>');
-  process.exit(1);
-}
-
-const source = await readFile(input, 'utf8');
-
-const namespace = source.match(/^namespace\s+([\w.]+)/m)?.[1];
-const baseClass = source.match(/^\s*public abstract class (\w+)\s*:/m)?.[1];
-if (!namespace || !baseClass) {
-  console.error(`${input}: FAILED — no namespace or abstract controller class found. Did NSwag run?`);
-  process.exit(1);
-}
-
-// The subclass must end in "Controller" or ASP.NET Core will not discover it.
-// NSwag names the base `<ClassName>ControllerBase`, so dropping the suffix yields
-// exactly that.
-const implClass = baseClass.replace(/Base$/, '');
-if (implClass === baseClass) {
-  console.error(`${input}: FAILED — base class '${baseClass}' does not end in 'Base'; cannot derive an implementation name.`);
-  process.exit(1);
-}
-
-// Every signature NSwag emits for this style is a single line of the form
+// Every signature NSwag emits for this style is a single line of the form:
 //   public abstract <return type> <Name>(<params>);
 const SIGNATURE = /^\s*public abstract (?<returns>.+?) (?<name>\w+)\((?<params>.*)\);\s*$/gm;
+const ABSTRACT_MEMBER_DECLARATION = /^\s*public abstract (?!class\b)/gm;
 
-const operations = [...source.matchAll(SIGNATURE)].map((m) => ({
-  returns: m.groups.returns,
-  name: m.groups.name,
-  // Attributes such as [FromBody] belong to the base declaration; an override
-  // restates only the types and names.
-  params: m.groups.params.replace(/\[[^\]]+\]\s*/g, '').trim(),
-}));
-
-if (operations.length === 0) {
-  console.error(`${input}: FAILED — found no abstract operations to implement.`);
-  process.exit(1);
-}
-
-// `Task<ActionResult<T>>` and `Task<IActionResult>` both accept a StatusCodeResult,
-// the former through ActionResult<T>'s implicit conversion. Naming the type
-// argument explicitly keeps that conversion unambiguous.
-const resultType = (returns) => {
-  const inner = returns.match(/^System\.Threading\.Tasks\.Task<(.+)>$/)?.[1];
-  if (!inner) {
-    console.error(`${input}: FAILED — unsupported return type '${returns}' on an abstract operation.`);
-    process.exit(1);
+/**
+ * Derives the concrete 501 controller source from an NSwag-generated abstract
+ * controller source string. Throws descriptive errors on any unexpected shape.
+ */
+export function generateStubImplSource(inputPath, source) {
+  const namespace = source.match(/^namespace\s+([\w.]+)/m)?.[1];
+  const baseClass = source.match(/^\s*public abstract class (\w+)\s*:/m)?.[1];
+  if (!namespace || !baseClass) {
+    throw new Error(`${inputPath}: FAILED -- no namespace or abstract controller class found. Did NSwag run?`);
   }
-  return inner;
-};
 
-const body = operations
-  .map(
-    (op) => `        /// <summary>Not implemented — this is a generated stub (AUTH-020).</summary>
+  // The subclass must end in "Controller" or ASP.NET Core will not discover it.
+  // NSwag names the base `<ClassName>ControllerBase`, so dropping the suffix yields
+  // exactly that.
+  const implClass = baseClass.replace(/Base$/, '');
+  if (implClass === baseClass) {
+    throw new Error(
+      `${inputPath}: FAILED -- base class '${baseClass}' does not end in 'Base'; cannot derive an implementation name.`,
+    );
+  }
+
+  const declaredAbstractMembers = [...source.matchAll(ABSTRACT_MEMBER_DECLARATION)].length;
+  const operations = [...source.matchAll(SIGNATURE)].map((m) => ({
+    returns: m.groups.returns,
+    name: m.groups.name,
+    // Attributes such as [FromBody] belong to the base declaration; an override
+    // restates only the types and names.
+    params: m.groups.params.replace(/\[[^\]]+\]\s*/g, '').trim(),
+  }));
+
+  if (declaredAbstractMembers !== operations.length) {
+    throw new Error(
+      `${inputPath}: FAILED -- found ${declaredAbstractMembers} 'public abstract' declaration(s) ` +
+        `but parsed only ${operations.length} single-line signature(s); refusing to silently drop an operation.`,
+    );
+  }
+
+  if (operations.length === 0) {
+    throw new Error(`${inputPath}: FAILED -- found no abstract operations to implement.`);
+  }
+
+  // `Task<ActionResult<T>>` and `Task<IActionResult>` both accept a StatusCodeResult,
+  // the former through ActionResult<T>'s implicit conversion. Naming the type
+  // argument explicitly keeps that conversion unambiguous.
+  const resultType = (returns) => {
+    const inner = returns.match(/^System\.Threading\.Tasks\.Task<(.+)>$/)?.[1];
+    if (!inner) {
+      throw new Error(`${inputPath}: FAILED -- unsupported return type '${returns}' on an abstract operation.`);
+    }
+    return inner;
+  };
+
+  const body = operations
+    .map(
+      (op) => `        /// <summary>Not implemented — this is a generated stub (ADR-0005 bounded slice).</summary>
         public override System.Threading.Tasks.Task<${resultType(op.returns)}> ${op.name}(${op.params})
         {
             return System.Threading.Tasks.Task.FromResult<${resultType(op.returns)}>(StatusCode(501));
         }`,
-  )
-  .join('\n\n');
+    )
+    .join('\n\n');
 
-const file = `//----------------------
+  const content = `//----------------------
 // <auto-generated>
-//     Generated by scripts/generate-stub-impl.mjs from ${input.replace(/\\/g, '/')}.
+//     Generated by scripts/generate-stub-impl.mjs from ${inputPath.replace(/\\/g, '/')}.
 //     Do not edit. Run \`npm run generate\` to regenerate.
 // </auto-generated>
 //----------------------
@@ -107,5 +114,42 @@ ${body}
 }
 `;
 
-await writeFile(output, file);
-console.log(`${output}: generated ${implClass} — ${operations.length} operation(s) returning 501.`);
+  return {
+    namespace,
+    baseClass,
+    implClass,
+    operationCount: operations.length,
+    content,
+  };
+}
+
+function isMainModule(metaUrl) {
+  if (!process.argv[1]) {
+    return false;
+  }
+  try {
+    return pathToFileURL(realpathSync(process.argv[1])).href === metaUrl;
+  } catch {
+    return pathToFileURL(resolve(process.argv[1])).href === metaUrl;
+  }
+}
+
+if (isMainModule(import.meta.url)) {
+  const [input, output] = process.argv.slice(2);
+  if (!input || !output) {
+    console.error('Usage: node scripts/generate-stub-impl.mjs <generated-controller.cs> <output.cs>');
+    process.exit(1);
+  }
+
+  try {
+    const source = await readFile(input, 'utf8');
+    const generated = generateStubImplSource(input, source);
+    await writeFile(output, generated.content);
+    console.log(
+      `${output}: generated ${generated.implClass} -- ${generated.operationCount} operation(s) returning 501.`,
+    );
+  } catch (error) {
+    console.error(error.message);
+    process.exit(1);
+  }
+}
