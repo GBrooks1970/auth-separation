@@ -1,16 +1,16 @@
 ---
 version: 1
 created: 2026-12-21T15:45Z
-updated: 2026-12-21T15:57Z
+updated: 2026-12-21T15:58Z
 local-edition-created: 2026-12-21T15:57Z
 project: auth-separation
 type: implementation-plan
 item: LIFECYCLE-P7-B4
-status: approved
+status: in-progress
 approved: "2026-12-21"
 approved-by: project owner
 merge-authority: owner
-delivered: pending
+delivered: in-progress
 language: en-GB
 ---
 
