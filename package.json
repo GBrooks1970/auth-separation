@@ -21,6 +21,7 @@
     "generate:userinfo": "dotnet tool restore && dotnet nswag run services/userinfo/nswag.json && node scripts/generate-stub-impl.mjs services/userinfo/src/AuthSeparation.UserInfo/Generated/UserInfoController.g.cs services/userinfo/src/AuthSeparation.UserInfo/Generated/UserInfoControllerImpl.g.cs",
     "generate": "npm run generate:authn && npm run generate:authz && npm run generate:userinfo",
     "lint:generated": "npm run generate && node scripts/check-generated.mjs",
+    "audit:deps": "npm audit --package-lock-only --omit=dev && npm audit --package-lock-only --audit-level=high && node scripts/check-dotnet-audit.mjs",
     "verify": "npm run lint:openapi && npm run lint:asyncapi && npm run lint:gherkin && npm run lint:secrets && npm run lint:kanban && npm run lint:kanban-content"
   },
   "devDependencies": {
