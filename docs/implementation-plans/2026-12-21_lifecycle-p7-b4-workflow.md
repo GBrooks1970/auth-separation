@@ -1,7 +1,7 @@
 ---
 version: 1
 created: 2026-12-21T15:45Z
-updated: 2026-12-21T15:58Z
+updated: 2026-12-21T16:03Z
 local-edition-created: 2026-12-21T15:57Z
 project: auth-separation
 type: implementation-plan
@@ -89,4 +89,20 @@ repeat the affected checks and hold dependent registration until recovery.
 
 ## Outcome
 
-Approval recorded before implementation. Verification and delivery pending.
+### Local checks on 21 December 2026
+
+Approval record `de1df5d` preceded guidance in `746abf1`. A clean checkout
+on Windows used Node 24.22.3, .NET SDK 9.0.321 and NSwag 14.7.1.
+
+  - All six verification steps passed. OpenAPI reported 25 warnings.
+    The solution passed 101 tests with none skipped. All six generated
+    C# files matched Git after the repository's LF normalisation.
+  - A separate npm audit reported three high-severity transitive development
+    entries. The production-only audit returned zero. Dependency changes
+    are outside this documentation review.
+  - The standalone export passed 22 local links and anchors. The heading,
+    path and reverse-link controls failed as expected and recovered.
+    The approval rehearsal simulated 12 holds and four permitted controls.
+
+Delivery remains in progress until the owner decides on integration and
+the merged revision passes verification.

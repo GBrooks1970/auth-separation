@@ -30,7 +30,8 @@ if approval is missing, withdrawn or superseded. For a material change
 retain this file and write a new _v2.md version (then _v3.md, and so on).
 Increment version and explain the changes. Use adjacent filenames in
 supersedes on the new plan and superseded-by on the superseded plan.
-Keep earned dates and seek fresh approval. Never transfer approval.
+Explain the stop and its reason in the body. Keep earned dates and seek
+fresh approval. Never transfer approval.
 -->
 
 # [Item and intended result]
