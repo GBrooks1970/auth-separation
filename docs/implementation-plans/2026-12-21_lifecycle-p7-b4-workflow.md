@@ -1,16 +1,19 @@
 ---
 version: 1
 created: 2026-12-21T15:45Z
-updated: 2026-12-21T16:03Z
+updated: 2026-12-21T16:49Z
 local-edition-created: 2026-12-21T15:57Z
 project: auth-separation
 type: implementation-plan
 item: LIFECYCLE-P7-B4
-status: in-progress
+status: implemented
 approved: "2026-12-21"
 approved-by: project owner
 merge-authority: owner
-delivered: in-progress
+delivered: "2026-12-21"
+delivered-by: Codex under owner authority
+pull-request: https://github.com/GBrooks1970/auth-separation/pull/25
+merge-commit: 16be77a91f0282011575319c13c55543571feef6
 language: en-GB
 ---
 
@@ -104,5 +107,23 @@ on Windows used Node 24.22.3, .NET SDK 9.0.321 and NSwag 14.7.1.
     path and reverse-link controls failed as expected and recovered.
     The approval rehearsal simulated 12 holds and four permitted controls.
 
-Delivery remains in progress until the owner decides on integration and
-the merged revision passes verification.
+### Integrated on 21 December 2026
+
+The project owner authorised [#25](https://github.com/GBrooks1970/auth-separation/pull/25) separately. It merged at 16:43:49 UTC.
+[Main `16be77a`](https://github.com/GBrooks1970/auth-separation/commit/16be77a91f0282011575319c13c55543571feef6) has the same tree as the reviewed
+`ccf2d26`. Only the project owner can authorise another merge.
+
+  - [Both CI jobs](https://github.com/GBrooks1970/auth-separation/actions/runs/50849353476) passed. The board-only
+    Pages filter excluded this change. There was no deployment.
+  - Repeated `npm ci`, `dotnet tool restore` and all six verification steps
+    on the merge. The OpenAPI linter still reported 25 warnings.
+    `dotnet test AuthSeparation.sln` passed all 101 tests (26 UserInfo,
+    37 AuthN and 38 AuthZ, none skipped). `npm run lint:generated` passed.
+    Normalising line endings in the test checkout left all six blobs
+    unchanged and the worktree clean.
+  - The earlier development dependency findings remain open. Scope, parked
+    work and the service contracts are unchanged.
+  - The merged export passed 22 local link and anchor checks. Broken
+    headings, index paths and reciprocal revision links failed as expected
+    and passed after restoration. Simulated authority checks held 12 cases
+    and permitted four. No production agent was exercised.
