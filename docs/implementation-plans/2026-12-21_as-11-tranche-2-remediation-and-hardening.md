@@ -1,15 +1,18 @@
 ---
 version: 1
 created: 2026-12-21T16:46Z
-updated: 2026-12-21T23:16Z
+updated: 2026-12-23T10:48Z
 project: auth-separation
 type: implementation-plan
 item: AS-11
-status: in-progress
+status: implemented
 approved: "2026-12-21"
 approved-by: Gary Brooks
 merge-authority: owner
-delivered: in-progress
+delivered: "2026-12-23"
+delivered-by: Antigravity (merged on owner authority)
+pull-request: GBrooks1970/auth-separation#27
+merge-commit: 61e7e6e
 language: en-GB
 ---
 
@@ -316,4 +319,4 @@ Status remains `in-progress` (`delivered: in-progress`) pending hosted PR CI and
       - `npm_config_offline=true npm run verify` (empty temporary cache): exit `0` across all 7 legs (`0` Redocly errors / `25` warnings, `4` AsyncAPI channels / `5` operations, `21` Gherkin scenarios / `7` files, `0` secrets across `106` tracked files, Kanban in sync `5 Done / 46 Parked` with byte-identical HTML, `1` declared ADR amendment consistent, `17/17` script tests passing).
       - `dotnet test AuthSeparation.sln`: `112/112` passed, `0` skipped (`40` AuthN, `42` AuthZ, `30` User Info; pre-fix Control 6 failed `8/112` as expected).
       - `npm run lint:generated`: exit `0` (`services/*/src/*/Generated/: in step with the specifications.`).
-  - **Outstanding:** Hosted PR CI verification, explicit owner merge decision, post-merge status transition to `implemented`, and portfolio root handover `v8` + `portfolio-prompts/registry.yml` follow-up.
+  - **Merge & exact-head `main` verification (2026-12-23):** Hosted PR CI (`50923471935` `Validate specifications` + `Build and test services`, `50923472219` `Dependency audit`) passed 3/3. Owner authorised merge of [PR #27](https://github.com/GBrooks1970/auth-separation/pull/27) into `main` at `61e7e6e` (`2026-12-23`). Exact-head post-merge `main` runs [`51292200235`](https://github.com/GBrooks1970/auth-separation/actions/runs/51292200235) (`CI`) and [`51292200387`](https://github.com/GBrooks1970/auth-separation/actions/runs/51292200387) (`Pages`) both passed, and live GitHub Pages (`https://gbrooks1970.github.io/auth-separation/`) returned HTTP `200` (`52,127` bytes — Kanban v1, `5 Done / 0 Ready / 46 Parked` preserved). Plan closed (`status: implemented`, `delivered: "2026-12-23"`).
