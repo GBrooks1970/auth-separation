@@ -58,8 +58,31 @@ checks, exemptions, competing work and unresolved gaps.]
 
 ## Verification
 
-[Require npm run verify, dotnet test AuthSeparation.sln and npm run
-lint:generated. Confirm that generated files are unchanged.]
+From the repository root, prepare a clean checkout with Node 24 and the
+.NET 9 SDK selected by `global.json`. Restore the solution before auditing.
+
+```sh
+npm ci
+dotnet tool restore
+dotnet restore AuthSeparation.sln
+```
+
+Run all four [contract checks](../project-contract.md#gates).
+
+```sh
+npm run verify
+dotnet test AuthSeparation.sln
+npm run lint:generated
+npm run audit:deps
+```
+
+  - Record each result, any warnings or skips, both CI jobs and the tested
+    commit. Confirm regeneration leaves all generated files unchanged.
+  - Check npm and all seven .NET projects against the
+    [audit policy](../dependency-audit-policy.md). The separate hosted audit
+    runs weekly, on relevant dependency PRs and on manual dispatch. A push
+    to `main` does not trigger it. Match hosted evidence to the tested commit.
+
 [Include a negative control that must fail and recover. Repeat the checks
 on the merged revision and any published output.]
 

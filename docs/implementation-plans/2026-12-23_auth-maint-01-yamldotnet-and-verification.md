@@ -1,15 +1,15 @@
 ---
 version: 1
 created: 2026-12-23T18:48Z
-updated: 2026-12-23T19:23Z
+updated: 2026-12-23T19:26Z
 project: auth-separation
 type: implementation-plan
 item: AUTH-MAINT-01
-status: approved
+status: in-progress
 approved: "2026-12-23"
 approved-by: project owner
 merge-authority: owner
-delivered: pending
+delivered: in-progress
 language: en-GB
 ---
 
@@ -69,4 +69,19 @@ Use separate `codex/auth-maint-01` branches and draft PRs, Auth first. Each merg
 
 ## Outcome
 
-Pending implementation and verification.
+### 23 December 2026 · Review in progress
+
+  - Approval commit `333112a` preceded the changes in this repository.
+  - The owner separately authorised [Auth #30](https://github.com/GBrooks1970/auth-separation/pull/30).
+    Its merged tree at `aff8ae0` matched the reviewed `9942a8b`.
+    [Main CI](https://github.com/GBrooks1970/auth-separation/actions/runs/51417751509)
+    passed 112 .NET and 17 script tests with 25 OpenAPI warnings.
+    The [manual audit](https://github.com/GBrooks1970/auth-separation/actions/runs/51417815238)
+    passed both npm checks and all seven .NET projects on that revision.
+  - In an isolated copy of the merge, `18.1.0` reproduced the advisory
+    in four test projects (exit 1, zero tooling errors). After restoring
+    `18.1.2` and the solution, the same audit passed (exit 0).
+  - The README and template now distinguish the three setup commands
+    from the four checks. The separate Library change tracks the same
+    commands. The NSwag follow-up remains in the [backlog](../backlog.md).
+  - Owner merge approval and verification on the integrated revision remain pending.
