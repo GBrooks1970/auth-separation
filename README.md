@@ -25,7 +25,7 @@ govern the generated services.
     start, resume, each iteration and before delegation. Missing, withdrawn
     or superseded approval stops work. For a material change retain the old
     plan, link a replacement in both directions and seek fresh approval.
-  - **What proves delivery?** Run all three checks below. Keep the evidence
+  - **What proves delivery?** Run all four [verification checks](#verification). Keep the evidence
     in the plan, including failures and skips. Submit a scoped draft and
     seek a separate owner decision for each merge. Check the merged revision
     before recording delivery in the plan and index. Update the backlog and
@@ -33,19 +33,32 @@ govern the generated services.
 
 ## Verification
 
-Use Node 24, the SDK selected by [global.json](global.json) and the
-[pinned tool manifest](.config/dotnet-tools.json). In a clean checkout run
+Use Node 24 and the .NET 9 SDK selected by [global.json](global.json).
+From the repository root, install the locked dependencies, restore the
+[pinned tools](.config/dotnet-tools.json) and restore the solution.
+The NuGet audit needs the restored project assets.
 
 ```sh
 npm ci
 dotnet tool restore
+dotnet restore AuthSeparation.sln
+```
+
+Run all four checks required by the [project contract](docs/project-contract.md#gates).
+
+```sh
 npm run verify
 dotnet test AuthSeparation.sln
 npm run lint:generated
+npm run audit:deps
 ```
 
-The specification and board checks, service tests and generated-file check
-are separate. Inspect both CI lanes. Regeneration must leave the working
-tree clean. Change the specification first and never hand-edit generated
-stubs. The [project contract](docs/project-contract.md) explains the gates
-and the evidence to retain.
+  - **CI.** Inspect both `Validate specifications` and `Build and test services`.
+    Regeneration must leave the working tree clean. Change the specification
+    first and never hand-edit generated stubs.
+  - **Dependency audit.** Check the npm lockfile and all seven .NET projects
+    against the [audit policy](docs/dependency-audit-policy.md). The separate
+    [hosted audit](.github/workflows/dependency-audit.yml) runs on relevant
+    dependency PRs, weekly and on manual dispatch. A push to `main` does
+    not trigger it. For post-merge audit evidence, match the run to the
+    merged commit.

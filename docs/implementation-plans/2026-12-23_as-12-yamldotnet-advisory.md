@@ -1,15 +1,18 @@
 ---
 version: 1
 created: 2026-12-23T17:51Z
-updated: 2026-12-23T18:00Z
+updated: 2026-12-23T19:29Z
 project: auth-separation
 type: implementation-plan
 item: AS-12
-status: in-progress
+status: implemented
 approved: "2026-12-23"
-approved-by: Gary Brooks
+approved-by: project owner
 merge-authority: owner
-delivered: in-progress
+delivered: "2026-12-23"
+delivered-by: Codex under separate owner merge authority
+pull-request: https://github.com/GBrooks1970/auth-separation/pull/30
+merge-commit: aff8ae0c73344bc39bd6fee2254a222a4b182e16
 language: en-GB
 ---
 
@@ -111,9 +114,26 @@ Revert the merge commit. The previous version returns, and with it the audit fai
 
 The project owner approved version 1 on 2026-12-23, replying "Approve both" to this plan and its sibling in the other repository, with the recommended options: D1 (a) and D2 (a). The approval covers the scope above, the push and one pull request. The merge needs a separate owner decision.
 
+> On 23 December 2026 the project owner separately authorised the merge
+> of Auth #30 only, followed by CI verification and a manual dependency
+> audit of the merged revision.
+
 ## Outcome
 
 **2026-12-23, implemented and verified locally.** The version change is the only dependency change. All four gates passed, and the negative control failed as intended. Details are in the [implementation log](../implementation-logs/2026-12-23_as-12-yamldotnet-advisory.md).
 
   - **Difference from the plan.** Pull request #29 merged before this work was pushed, so the branch was rebased onto `4daffe8`. Nothing needed reconciling.
-  - **Outstanding.** Hosted checks, the owner's merge decision, and an audit run on `main` after the merge.
+  - **Hosted review.** [CI](https://github.com/GBrooks1970/auth-separation/actions/runs/51401425692)
+    and the [dependency audit](https://github.com/GBrooks1970/auth-separation/actions/runs/51401426010)
+    passed on `9942a8b`. On 23 December the owner separately authorised
+    [#30](https://github.com/GBrooks1970/auth-separation/pull/30). It merged
+    at 19:21:51 UTC as [`aff8ae0`](https://github.com/GBrooks1970/auth-separation/commit/aff8ae0c73344bc39bd6fee2254a222a4b182e16).
+    Its parents were `4daffe8` and `9942a8b`. Its tree matched the reviewed head.
+  - **Main verification.** [Both CI jobs](https://github.com/GBrooks1970/auth-separation/actions/runs/51417751509)
+    passed with 17 script tests, 112 .NET tests, no generated drift and
+    25 OpenAPI warnings. The [manual audit](https://github.com/GBrooks1970/auth-separation/actions/runs/51417815238)
+    on the same SHA found zero npm vulnerabilities and verified seven clean
+    .NET projects. Pages did not apply. A disposable copy reproduced all four
+    findings with `18.1.0` and passed again with `18.1.2`.
+  - **Delivered.** The NSwag tool's bundled copy remains a separate follow-up
+    under D2. The project's bounded scope and parked tickets are unchanged.
