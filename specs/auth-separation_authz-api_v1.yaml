@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Authorisation Service API
-  version: 1.0.0
+  version: 1.1.0
   description: |
     The Authorisation (AuthZ) service decides whether an authenticated user
     is allowed to perform a given action on a given resource. It owns roles,
@@ -493,7 +493,13 @@ components:
           minItems: 1
           items:
             type: object
-            oneOf:
+            description: Target either a single user (`user_id`) or a role (`role_key`); provide exactly one.
+            properties:
+              user_id:
+                $ref: '#/components/schemas/UserId'
+              role_key:
+                type: string
+            anyOf:
               - required: [user_id]
                 properties:
                   user_id:
@@ -502,6 +508,13 @@ components:
                 properties:
                   role_key:
                     type: string
+            not:
+              required: [user_id, role_key]
+              properties:
+                user_id:
+                  $ref: '#/components/schemas/UserId'
+                role_key:
+                  type: string
         actions:
           type: array
           minItems: 1

@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 env:
   # @redocly/cli pulls in @scarf/scarf, which phones home on install. npm 11
   # blocks its postinstall by default; this makes the opt-out explicit rather
@@ -19,10 +23,13 @@ jobs:
   verify:
     name: Validate specifications
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24
           cache: npm
@@ -30,9 +37,9 @@ jobs:
       - run: npm ci
 
       # Structural validation of every machine-readable contract in the spec
-      # set: three OpenAPI 3.1 documents, the AsyncAPI 3.0 event contract, and
-      # the Gherkin acceptance criteria. This is the gate that catches spec
-      # drift before a generator ever consumes it.
+      # set: three OpenAPI 3.1 documents, the AsyncAPI 3.0 event contract, the
+      # Gherkin acceptance criteria, committed secrets, the Kanban board, and
+      # negative-control tests for the verdict scripts.
       - run: npm run verify
 
   # The second lane, added by AUTH-020. It builds and tests the generated stubs
@@ -41,28 +48,30 @@ jobs:
   #
   # The `main` ruleset pins the required check `Validate specifications` by name,
   # so adding this job cannot break merges. Promoting it to *required* is a
-  # repository-administration change and an owner decision — it has not been made.
+  # repository-administration change and an owner decision -- it has not been made.
   build:
     name: Build and test services
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
 
       # Node is here for the generator, not for the gate: `npm run generate`
-      # drives NSwag and then derives the 501 implementation from its output.
-      - uses: actions/setup-node@v5
+      # restores the pinned .NET tool once, drives NSwag, and derives each 501
+      # implementation from its output.
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24
 
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           dotnet-version: "9.0.x"
 
-      - run: dotnet tool restore
-
-      # AUTH-020 criterion 4 — no hand-edits to generated files. Regenerating and
-      # requiring an unchanged tree is the only way to enforce that; reviewing a
-      # diff cannot distinguish a regenerated file from an edited one.
+      # AUTH-020 criterion 4 -- no hand-edits to generated files. Regenerating and
+      # requiring an unchanged tree is how drift is surfaced; reviewing a diff
+      # cannot distinguish a regenerated file from an edited one.
       #
       # The check is a script rather than inline steps so the same command runs
       # locally, which is what `docs/project-contract.md` lists as a gate.
@@ -74,11 +83,27 @@ jobs:
 
       - run: dotnet test AuthSeparation.sln --configuration Release --no-build
 
-      # ...and produce a build artefact.
-      - run: dotnet publish services/authn/src/AuthSeparation.AuthN --configuration Release --no-build --output artefacts/authn
+      # ...and produce build artefacts for all three generated stubs.
+      - name: Publish AuthN, AuthZ and User Info stubs
+        run: |
+          dotnet publish services/authn/src/AuthSeparation.AuthN --configuration Release --no-build --output artefacts/authn
+          dotnet publish services/authz/src/AuthSeparation.AuthZ --configuration Release --no-build --output artefacts/authz
+          dotnet publish services/userinfo/src/AuthSeparation.UserInfo --configuration Release --no-build --output artefacts/userinfo
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: authn-stub
           path: artefacts/authn
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: authz-stub
+          path: artefacts/authz
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: userinfo-stub
+          path: artefacts/userinfo
           if-no-files-found: error

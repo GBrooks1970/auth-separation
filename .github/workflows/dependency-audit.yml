@@ -1,0 +1,112 @@
+# Weekly and dependency-PR vulnerability audit for both ecosystems (npm and .NET 9).
+#
+# Deliberately separate from the required `Validate specifications` check so an
+# external upstream advisory publication never blocks unrelated documentation PRs
+# on a closed repository. See `docs/dependency-audit-policy.md`.
+name: Dependency audit
+
+on:
+  schedule:
+    # Mondays at 06:00 UTC
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/dependency-audit.yml
+      - package.json
+      - package-lock.json
+      - '**/*.csproj'
+      - global.json
+      - .config/dotnet-tools.json
+      - scripts/check-dotnet-audit.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SCARF_ANALYTICS: "false"
+
+jobs:
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Capture npm lockfile audit evidence
+        run: |
+          mkdir -p audit-evidence
+          npm audit --package-lock-only --json > audit-evidence/npm-audit.json || true
+
+      - name: Audit npm production dependencies (zero tolerance)
+        run: npm audit --package-lock-only --omit=dev
+
+      - name: Audit npm development dependencies (high and critical)
+        run: npm audit --package-lock-only --audit-level=high
+
+      - name: Restore .NET solution
+        run: dotnet restore AuthSeparation.sln
+
+      - name: Audit .NET NuGet dependencies across all seven projects (fail-closed)
+        run: node scripts/check-dotnet-audit.mjs --report audit-evidence/nuget-audit.json
+
+      - name: Upload audit evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: dependency-audit-evidence
+          path: audit-evidence/
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Write audit summary
+        if: always()
+        run: |
+          node --input-type=module -e "
+            import { existsSync, readFileSync, appendFileSync } from 'node:fs';
+            import { evaluateDotnetAuditReport } from './scripts/check-dotnet-audit.mjs';
+            const lines = ['## Dependency audit summary', ''];
+            if (existsSync('audit-evidence/npm-audit.json')) {
+              try {
+                const npm = JSON.parse(readFileSync('audit-evidence/npm-audit.json', 'utf8'));
+                const v = npm?.metadata?.vulnerabilities ?? {};
+                lines.push(
+                  '- **npm lockfile:** total ' + (v.total ?? 'unknown') +
+                  ' (critical: ' + (v.critical ?? 0) +
+                  ', high: ' + (v.high ?? 0) +
+                  ', moderate: ' + (v.moderate ?? 0) +
+                  ', low: ' + (v.low ?? 0) + ')'
+                );
+              } catch (err) {
+                lines.push('- **npm lockfile:** unreadable evidence JSON (' + err.message + ')');
+              }
+            } else {
+              lines.push('- **npm lockfile:** evidence file missing');
+            }
+            if (existsSync('audit-evidence/nuget-audit.json')) {
+              const verdict = evaluateDotnetAuditReport(readFileSync('audit-evidence/nuget-audit.json', 'utf8'));
+              lines.push(
+                '- **.NET 9 NuGet:** ' + verdict.checkedProjects.length +
+                ' project(s) checked, ' + verdict.vulnerabilities.length +
+                ' vulnerability(ies), ' + verdict.errors.length + ' error(s)'
+              );
+            } else {
+              lines.push('- **.NET 9 NuGet:** evidence file missing');
+            }
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+          "

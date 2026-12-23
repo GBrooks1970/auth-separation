@@ -160,7 +160,7 @@ namespace AuthSeparation.AuthZ.Generated
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.List<Permission> Items { get; set; } = new System.Collections.Generic.List<Permission>();
 
-        [Newtonsoft.Json.JsonProperty("next_cursor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("next_cursor", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Next_cursor { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
@@ -187,7 +187,7 @@ namespace AuthSeparation.AuthZ.Generated
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Description { get; set; }
 
         [Newtonsoft.Json.JsonProperty("permissions", Required = Newtonsoft.Json.Required.Always)]
@@ -213,8 +213,8 @@ namespace AuthSeparation.AuthZ.Generated
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset Created_at { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("updated_at", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        public System.DateTimeOffset Updated_at { get; set; }
+        [Newtonsoft.Json.JsonProperty("updated_at", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public System.DateTimeOffset? Updated_at { get; set; }
 
     }
 
@@ -226,7 +226,7 @@ namespace AuthSeparation.AuthZ.Generated
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.List<Role> Items { get; set; } = new System.Collections.Generic.List<Role>();
 
-        [Newtonsoft.Json.JsonProperty("next_cursor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("next_cursor", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Next_cursor { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
@@ -251,11 +251,11 @@ namespace AuthSeparation.AuthZ.Generated
         /// <summary>
         /// Optional resource scope, e.g. tenant or project ID.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scope", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("scope", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Scope { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("expires_at", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        public System.DateTimeOffset Expires_at { get; set; }
+        [Newtonsoft.Json.JsonProperty("expires_at", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public System.DateTimeOffset? Expires_at { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
@@ -276,15 +276,15 @@ namespace AuthSeparation.AuthZ.Generated
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Role_key { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("scope", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("scope", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Scope { get; set; }
 
         [Newtonsoft.Json.JsonProperty("assigned_at", Required = Newtonsoft.Json.Required.Always)]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset Assigned_at { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("expires_at", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        public System.DateTimeOffset Expires_at { get; set; }
+        [Newtonsoft.Json.JsonProperty("expires_at", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public System.DateTimeOffset? Expires_at { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
@@ -306,7 +306,7 @@ namespace AuthSeparation.AuthZ.Generated
         [System.ComponentModel.DataAnnotations.RegularExpression(@"^[a-z][a-z0-9_]{1,63}$")]
         public string Key { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Description { get; set; }
 
         [Newtonsoft.Json.JsonProperty("effect", Required = Newtonsoft.Json.Required.Always)]
@@ -324,7 +324,7 @@ namespace AuthSeparation.AuthZ.Generated
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         public System.Collections.Generic.List<string> Actions { get; set; } = new System.Collections.Generic.List<string>();
 
-        [Newtonsoft.Json.JsonProperty("resources", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("resources", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public System.Collections.Generic.List<string> Resources { get; set; }
 
         /// <summary>
@@ -333,7 +333,7 @@ namespace AuthSeparation.AuthZ.Generated
         /// <br/>deployment.
         /// <br/>
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("conditions", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("conditions", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public object Conditions { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
@@ -365,7 +365,7 @@ namespace AuthSeparation.AuthZ.Generated
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.List<Policy> Items { get; set; } = new System.Collections.Generic.List<Policy>();
 
-        [Newtonsoft.Json.JsonProperty("next_cursor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("next_cursor", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Next_cursor { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
@@ -395,13 +395,13 @@ namespace AuthSeparation.AuthZ.Generated
         /// <summary>
         /// Specific resource being accessed, e.g. project:123.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("resource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("resource", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Resource { get; set; }
 
         /// <summary>
         /// Arbitrary request context for policy conditions.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("context", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("context", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public object Context { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
@@ -431,13 +431,13 @@ namespace AuthSeparation.AuthZ.Generated
         /// <br/>debugging; never leak to end users without redaction.
         /// <br/>
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Reason { get; set; }
 
         /// <summary>
         /// Identifier of the role or policy that produced the decision.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("matched_rule", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("matched_rule", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Matched_rule { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
@@ -468,7 +468,7 @@ namespace AuthSeparation.AuthZ.Generated
         [System.ComponentModel.DataAnnotations.RegularExpression(@"^[a-z][a-z0-9_]+\.[a-z][a-z0-9_]+$")]
         public string Action { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("resource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("resource", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Resource { get; set; }
 
         [Newtonsoft.Json.JsonProperty("allowed", Required = Newtonsoft.Json.Required.Always)]
@@ -478,10 +478,10 @@ namespace AuthSeparation.AuthZ.Generated
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset Decided_at { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("matched_rule", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("matched_rule", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Matched_rule { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("request_id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("request_id", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Request_id { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
@@ -503,7 +503,7 @@ namespace AuthSeparation.AuthZ.Generated
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.List<DecisionAuditEntry> Items { get; set; } = new System.Collections.Generic.List<DecisionAuditEntry>();
 
-        [Newtonsoft.Json.JsonProperty("next_cursor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("next_cursor", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Next_cursor { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
@@ -529,7 +529,7 @@ namespace AuthSeparation.AuthZ.Generated
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("request_id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonProperty("request_id", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string Request_id { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
@@ -618,13 +618,18 @@ namespace AuthSeparation.AuthZ.Generated
 
     }
 
+    /// <summary>
+    /// Target either a single user (`user_id`) or a role (`role_key`); provide exactly one.
+    /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class Subjects
     {
 
-        [Newtonsoft.Json.JsonProperty("user_id", Required = Newtonsoft.Json.Required.Always)]
-        [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        public System.Guid User_id { get; set; }
+        [Newtonsoft.Json.JsonProperty("user_id", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public System.Guid? User_id { get; set; }
+
+        [Newtonsoft.Json.JsonProperty("role_key", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string Role_key { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 

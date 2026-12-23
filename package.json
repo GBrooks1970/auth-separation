@@ -13,20 +13,27 @@
     "lint:asyncapi": "node scripts/validate-asyncapi.mjs",
     "lint:gherkin": "node scripts/validate-gherkin.mjs",
     "lint:secrets": "node scripts/validate-secrets.mjs",
-    "lint:kanban": "npx --yes portfolio-kanban-generator@1.0.0 --project auth-separation --dialect auth-table --check",
+    "lint:kanban": "generate-kanban --project auth-separation --dialect auth-table --check",
     "lint:kanban-content": "node scripts/validate-kanban-content.mjs",
-    "kanban:sync": "npx --yes portfolio-kanban-generator@1.0.0 --project auth-separation --dialect auth-table",
-    "generate:authn": "dotnet tool restore && dotnet nswag run services/authn/nswag.json && node scripts/generate-stub-impl.mjs services/authn/src/AuthSeparation.AuthN/Generated/AuthNController.g.cs services/authn/src/AuthSeparation.AuthN/Generated/AuthNControllerImpl.g.cs",
-    "generate:authz": "dotnet tool restore && dotnet nswag run services/authz/nswag.json && node scripts/generate-stub-impl.mjs services/authz/src/AuthSeparation.AuthZ/Generated/AuthZController.g.cs services/authz/src/AuthSeparation.AuthZ/Generated/AuthZControllerImpl.g.cs",
-    "generate:userinfo": "dotnet tool restore && dotnet nswag run services/userinfo/nswag.json && node scripts/generate-stub-impl.mjs services/userinfo/src/AuthSeparation.UserInfo/Generated/UserInfoController.g.cs services/userinfo/src/AuthSeparation.UserInfo/Generated/UserInfoControllerImpl.g.cs",
-    "generate": "npm run generate:authn && npm run generate:authz && npm run generate:userinfo",
+    "kanban:sync": "generate-kanban --project auth-separation --dialect auth-table",
+    "restore:tools": "dotnet tool restore",
+    "generate:authn:only": "dotnet nswag run services/authn/nswag.json && node scripts/generate-stub-impl.mjs services/authn/src/AuthSeparation.AuthN/Generated/AuthNController.g.cs services/authn/src/AuthSeparation.AuthN/Generated/AuthNControllerImpl.g.cs",
+    "generate:authz:only": "dotnet nswag run services/authz/nswag.json && node scripts/generate-stub-impl.mjs services/authz/src/AuthSeparation.AuthZ/Generated/AuthZController.g.cs services/authz/src/AuthSeparation.AuthZ/Generated/AuthZControllerImpl.g.cs",
+    "generate:userinfo:only": "dotnet nswag run services/userinfo/nswag.json && node scripts/generate-stub-impl.mjs services/userinfo/src/AuthSeparation.UserInfo/Generated/UserInfoController.g.cs services/userinfo/src/AuthSeparation.UserInfo/Generated/UserInfoControllerImpl.g.cs",
+    "generate:authn": "npm run restore:tools && npm run generate:authn:only",
+    "generate:authz": "npm run restore:tools && npm run generate:authz:only",
+    "generate:userinfo": "npm run restore:tools && npm run generate:userinfo:only",
+    "generate": "npm run restore:tools && npm run generate:authn:only && npm run generate:authz:only && npm run generate:userinfo:only",
     "lint:generated": "npm run generate && node scripts/check-generated.mjs",
-    "verify": "npm run lint:openapi && npm run lint:asyncapi && npm run lint:gherkin && npm run lint:secrets && npm run lint:kanban && npm run lint:kanban-content"
+    "test:scripts": "node --test scripts/__tests__/*.test.mjs",
+    "audit:deps": "npm audit --package-lock-only --omit=dev && npm audit --package-lock-only --audit-level=high && node scripts/check-dotnet-audit.mjs",
+    "verify": "npm run lint:openapi && npm run lint:asyncapi && npm run lint:gherkin && npm run lint:secrets && npm run lint:kanban && npm run lint:kanban-content && npm run test:scripts"
   },
   "devDependencies": {
     "@asyncapi/parser": "^3.6.3",
     "@cucumber/gherkin": "^42.0.1",
     "@cucumber/messages": "^34.2.1",
-    "@redocly/cli": "^2.46.1"
+    "@redocly/cli": "^2.46.1",
+    "portfolio-kanban-generator": "1.0.0"
   }
 }

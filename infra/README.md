@@ -57,5 +57,6 @@ The scope and deliberate limits of the gate leg are recorded in
 ## Tickets that land here
 
 `AUTH-002` (KMS and root signing keys), `AUTH-003` (service mesh PKI for mTLS), `AUTH-004` (message
-bus), `AUTH-005` (observability stack) — see `auth-separation_implementation-kanban_v1.html` for
-content and `docs/backlog.md` for status.
+bus), `AUTH-005` (observability stack) — see `docs/kanban-content.json` for content
+(`auth-separation_implementation-kanban_v1.html` is the generated board) and `docs/backlog.md` for
+status.

@@ -1,6 +1,6 @@
 # 0004. Kanban ticket status is generated, not authored
 
-**Status:** Accepted (amended 2026-09-07 — see Amendment below)
+**Status:** Accepted (amended 2026-09-07 and 2026-12-21 — see Amendments below)
 **Date:** 2026-08-15
 
 ## Context
@@ -85,10 +85,12 @@ every entry in its `blockedBy` is Done; nothing reads `blocks`; `In Progress`/`I
 drift is a build failure. What changed is the *mechanism* and *where content lives*, as the generator was
 generalised across the portfolio (decisions D5–D8) and this repository migrated onto it:
 
-- **The bespoke `scripts/sync-kanban-status.mjs` is retired.** The board is now built by the shared,
-  public npm package **`portfolio-kanban-generator`**, run via `npx` and pinned to `@1.0.0`. `npm run
-  kanban:sync` and the `npm run lint:kanban` drift-gate (`--check`, still a `verify` leg) both invoke it.
-  Nothing is vendored to run it.
+- **The bespoke `scripts/sync-kanban-status.mjs` is retired.** The board is built by the shared,
+  public npm package **`portfolio-kanban-generator`**, pinned to exact version `1.0.0` (originally
+  invoked via `npx`; moved to `package.json` `devDependencies` and locked in `package-lock.json` under
+  `AS-11` on 2026-12-21 so `npm ci && npm run verify` runs offline via local `generate-kanban` without
+  runtime `npx --yes` fetches). `npm run kanban:sync` and the `npm run lint:kanban` drift-gate
+  (`--check`, still a `verify` leg) both invoke it. Nothing is vendored to run it.
 - **Ticket content moved out of the board.** The Decision's authority table said "the Kanban owns
   content"; it no longer does. Ticket bodies (description, acceptance, spec, assignee) now live in
   **`docs/kanban-content.json`**, and ticket *headers* — including `phase`, now derived from the

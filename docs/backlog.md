@@ -8,22 +8,26 @@
 
 # auth-separation — Backlog
 
-> ## 🏁 Project closed — 2026-08-17, briefly reopened 2026-08-18 for `AS-09` and `AS-10`
+> ## 🏁 Project closed — 2026-08-17, briefly reopened for maintenance (`AS-09`, `AS-10`, `AS-11`)
 >
 > Every item is **done or explicitly Parked** under [`adr/0005-bounded-implementation-slice.md`](adr/0005-bounded-implementation-slice.md).
-> `AS-01`..`AS-10` are closed; the `AUTH-nnn` programme is complete to the boundary that ADR set for it —
-> **5 Done / 0 Ready / 46 Parked**. No ticket is startable, by design.
+> `AS-01`..`AS-06` and `AS-09`..`AS-11` (`9` items; `AS-07` and `AS-08` were never assigned) are closed; the
+> `AUTH-nnn` programme is complete to the boundary that ADR set for it — **5 Done / 0 Ready / 46 Parked**.
+> No ticket is startable, by design.
 >
 > The closure is narrated in **`session-notes/auth-separation_session-notes_v7_20260817T1817Z.md`**
-> (handover **v7 — FINAL**) at the portfolio root. The gates and the norms that must hold are pinned in
-> [`project-contract.md`](project-contract.md), which is the file to read before changing anything here.
+> (handover **v7 — FINAL**) at the portfolio root (with paired post-maintenance handover **v8** following
+> `AS-11`). The gates and the norms that must hold are pinned in [`project-contract.md`](project-contract.md),
+> which is the file to read before changing anything here.
 >
-> **Reopened twice on 2026-08-18, both times recorded rather than done quietly.** `AS-09` published the
-> implementation Kanban to GitHub Pages and gave it a Parked column; `AS-10` closed the actionable findings
-> of the project's first formal code review. Both are **portfolio presentation and documentation, not
-> programme work**: no contract, stub, test assertion or ticket scope changed, and the `AUTH-nnn` boundary is
-> exactly where `ADR-0005` left it. A closed project that is edited without saying so is worse than one that
-> records why it was opened.
+> **Reopened for bounded maintenance, recorded rather than done quietly.** On 2026-08-18, `AS-09` published the
+> implementation Kanban to GitHub Pages and gave it a Parked column, and `AS-10` closed the actionable findings
+> of the v1 code review. On 2026-12-21, `AS-11` (under portfolio umbrella `XPS-01` and owner-approved plan
+> [`docs/implementation-plans/2026-12-21_as-11-tranche-2-remediation-and-hardening.md`](implementation-plans/2026-12-21_as-11-tranche-2-remediation-and-hardening.md))
+> closed `AS-C1` and remediated the actionable findings of the `Antigravity_Gemini_4_v1` review (`R-01`..`R-05`,
+> `R-07`..`R-09`) plus weekly dependency-audit automation (`D6`). None of these reopen the `AUTH-nnn`
+> programme: all 36 endpoints still return 501, the `AUTH-nnn` boundary stays at **5 Done / 0 Ready / 46
+> Parked**, and the repository returns to its closed state upon delivery.
 >
 > **One thing a successor must not misread.** `AUTH-020` criterion 4 - generated files are never hand-edited -
 > is enforced by convention and *reported* by CI, not enforced at the merge boundary. `AS-10` records the
@@ -33,9 +37,9 @@
 > superseding `ADR-0005`; a dependency resolving is not such a decision, and the status generator enforces
 > that.
 
-**Version:** 21 — **one unauthorised candidate, AS-C1, recorded under Potential Next Steps from the portfolio verdict-script survey (P-15) on 2026-12-13; the project stays closed and nothing else changed.** Version 20 — **the implementation Kanban migrated to the shared `portfolio-kanban-generator`** (`ADR-0004` amended). The board is now built by the pinned public npm package (`npx portfolio-kanban-generator@1.0.0`) rather than the retired in-repo `scripts/sync-kanban-status.mjs`; ticket **content** moved out of the board payload into **`docs/kanban-content.json`** (headers — including `phase`, now derived from the `Phase N` section headings, and blocked-by — are read from this file); the board is now a single self-contained file, so the ~2.9 MB vendored React/Babel runtime and `vendor/` are removed and the `AS-02` offline guarantee holds with zero dependencies. `npm run lint:kanban` is the generator's `--check` drift-gate; `npm run lint:kanban-content` is unchanged. Every card, column and summary count is identical to v19 — **5 Done / 46 Parked**, same phase/priority/type distribution — a mechanism change; no contract, stub, test, ADR posture or ticket scope changed. v19 — **`AS-10`: the v1 code review's actionable findings are closed.** The project's first formal review is in [`.review/`](../.review/CODE_REVIEW_CLAUDE_Opus_5_v1_20260818T1017Z/00_CODE_REVIEW_CLAUDE_Opus_5_v1_20260818T1017Z.md). Its **HIGH** finding was that the drift gate does not block merges while three service READMEs claimed it did; the owner chose to **correct the documentation rather than promote the check**, so the mechanical gap stays open by decision and is recorded as such. Also: the 21 Gherkin scenarios are now described as validated-but-not-executed, and the gherkin toolchain is bumped two majors — **`npm audit` 3 moderate → 0**. Documentation and a dev-only dependency bump; no contract, stub, test assertion, ADR or ticket scope changed. v18 — **`AS-09`: the implementation Kanban is published** at https://gbrooks1970.github.io/auth-separation/, and the board gained a **`Parked` column** so that 46 out-of-scope tickets no longer render inside Backlog and read as an unfinished project. Runtime files only; the `AS-02` offline guarantee is intact in the published copy (51 cards, zero console errors, zero external requests). Raised and resolved **after** closure and recorded as a reopening rather than done quietly — portfolio presentation, not programme work: no contract, stub, test or ticket scope changed. v17 — **`AUTH-022` is Done and the bounded slice is COMPLETE.** All three server stubs are generated, built, tested and served: **36 operations across three services, every one returning 501**, from three OpenAPI contracts that named no language, framework or generator. `ADR-0005`'s posture is **fulfilled** — the specifications are demonstrably complete and coherent enough to generate a compiling service skeleton, which is the one piece of evidence a contracts-only repository cannot show. **101 tests across three suites.** The remaining **46 tickets stay Parked**; unparking needs an explicit decision superseding `ADR-0005`, and a dependency resolving is not one. Programme now reads **5 Done / 0 Ready / 46 Parked** — **no ticket is startable, by design, and the project is at a natural resting point.** v16 — **`AUTH-021` is Done: the AuthZ server stub is generated, built, tested and served.** Fourteen operations, all returning 501. The generator configuration, the implementation generator and the CI lane were reused unchanged from `AUTH-020`. Two contract shapes AuthN did not have were resolved in generator **configuration**, never in generated output: optional query parameters ordered before required ones (`CS1737`, fixed by `generateOptionalParameters`), and templated paths whose parameters are declared at path-item level. The contract reader moved to a shared `services/testing` project rather than being copied a second time. **75 tests across two suites.** Programme now reads **4 Done / 1 Ready / 46 Parked** — only `AUTH-022` remains before the slice closes. v15 — **`AUTH-020` is Done: the AuthN server stub is generated, built, tested and served.** The first code in the repository, and it is generated — twelve operations routed, every one returning 501, with `npm run generate` as the single regeneration command. `AUTH-001`'s inherited criterion 2 is discharged with it: a second CI lane (`Build and test services`) runs `dotnet test` and publishes a build artefact. Criterion 4 (no hand-edits to generated files) is now enforced rather than asserted — CI regenerates and fails on any difference. The tests read the contract rather than a copied list, so a specification change that is not regenerated fails the suite, and the spike's DTO-fidelity measurement is permanent. Programme now reads **3 Done / 2 Ready / 46 Parked**. v14 — **the Kanban's ticket content is now gated too.** `npm run lint:kanban-content` is a sixth `verify` leg: a decision that changes a ticket's criteria declares `**Amends tickets:**` in its ADR, and every ticket it names must cite that ADR; every ADR a ticket cites must exist. Closes the gap that let `AUTH-020` sit with four acceptance criteria while this file said five. v13 — **`AUTH-020`'s DTO-fidelity spike PASSED**, so `ADR-0006` is confirmed and no longer provisional: NSwag 14.7.1 parses the 3.1 contracts, generates 17/17 object schemas with zero property mismatches and 12/12 operations, compiles clean, and serves all 12 endpoints as 501. `AUTH-020` itself is **not started** — no service code exists yet. Four operational findings are recorded in `ADR-0006`. v12 — **implementation stack chosen: C# / .NET 9 + ASP.NET Core** (`ADR-0006`), then provisional until the spike proved it. Chosen because `dotnet build`/`dotnet test` discharge `AUTH-001`'s inherited criterion 2 unambiguously and ASP.NET Core stubs return 501 by default; the OpenAPI 3.1 concern proved illusory (the specs use no 3.1-only constructs) and no JDK is installed. v11 — **implementation posture decided: a bounded slice** (`ADR-0005`). The project implements the three generated server stubs (`AUTH-020`..`AUTH-022`) to prove the specifications produce working code, and **parks the remaining 46 tickets** — including `AUTH-002`, `AUTH-005` and `AUTH-084`. Parked tickets no longer derive to Ready however their dependencies resolve, so the board stops advertising work the project has decided not to do. Programme now reads **2 Done / 3 Ready / 46 Parked**. v10 — **Kanban status is now generated** (`ADR-0004`): `npm run kanban:sync` recomputes every card's column from this file plus the dependency graph, and `npm run lint:kanban` guards it as the fifth `verify` leg. No item changed status; the closure procedure in Maintenance Notes did. v9 — **`AUTH-006` is Done** (`ADR-0003`): closed against the existing `npm run verify` toolchain rather than the specific tools its April criteria named. Four of five criteria met — one, a build-failing house-style ruleset, **deliberately declined** because it contradicts the standing decision that specifications are not reshaped to satisfy a linter. Unblocks `AUTH-020`, `AUTH-021`, `AUTH-022`. v8 — **`AUTH-001` is Done** (PR [#6](https://github.com/GBrooks1970/auth-separation/pull/6), merged `8322ea9`): monorepo layout with the contracts moved into `specs/`, `.github/CODEOWNERS`, a live branch ruleset on `main`, and a CI secrets policy enforced by a fourth `npm run verify` leg. Two decisions recorded as `ADR-0001` and `ADR-0002`; its "test / build artefact" criterion is deferred to `AUTH-020` by owner decision. This unblocks `AUTH-002`, `AUTH-005` and `AUTH-006`. v7 added the landing presence to the AS-04 record. **Zero outstanding `AS-nn` items.**
-**Last Updated:** 2026-12-13
-**Based on:** `auth-separation_implementation-kanban_v1.html` (51 tickets, payload `generatedAt` 2026-04-26 22:50:00Z, board version 1.0) and the README production-readiness checklist
+**Version:** 22 — **`AS-11` (bounded post-closure maintenance reopening, 2026-12-21; closes `AS-C1`):** remediated all actionable findings from `Antigravity_Gemini_4_v1` (`R-01`..`R-05`, `R-07`..`R-09`) and added portfolio weekly dependency-audit automation (`XPS-01` D6). Cleared all three high dev-only npm advisories (`npm audit` 3 high -> 0, 0 `semver`), pinned exact `"portfolio-kanban-generator": "1.0.0"` in `devDependencies` (removing runtime `npx --yes` so `npm run verify` runs offline), added fail-closed `scripts/check-dotnet-audit.mjs`, `npm run audit:deps`, `docs/dependency-audit-policy.md`, and `.github/workflows/dependency-audit.yml`; hardened all six scripts in `scripts/` and added the 17-test zero-dependency negative-control suite (`npm run test:scripts`, 7th leg of `npm run verify`, closing `AS-C1`); enabled `generateOptionalPropertiesAsNullable: true` in all three `nswag.json` files and refined `PolicyDefinition.subjects.items` in `specs/auth-separation_authz-api_v1.yaml` (`info.version` `1.0.0 -> 1.1.0`), regenerating all three stubs and expanding `.NET` contract/DTO tests from 101 to 112 (including an `IActionFilter` routing proof for `GET /v1/users/me` -> `GetOwnProfile` vs `/v1/users/not-a-guid` -> `GetProfile`); hardened `.github/workflows/ci.yml` and `pages.yml` with 40-character SHA pins, timeouts, concurrency, deduplicated `dotnet tool restore`, and upload of all three stubs (`authn-stub`, `authz-stub`, `userinfo-stub`); reconciled all internal backlog and companion-doc contradictions. The `ADR-0005` boundary is unchanged (**5 Done / 0 Ready / 46 Parked**; Kanban HTML byte-identical), and the repository returns to closed upon delivery. Version 21 — **one unauthorised candidate, AS-C1, recorded under Potential Next Steps from the portfolio verdict-script survey (P-15) on 2026-12-13; the project stays closed and nothing else changed.** Version 20 — **the implementation Kanban migrated to the shared `portfolio-kanban-generator`** (`ADR-0004` amended). The board is now built by the pinned public npm package (originally via `npx portfolio-kanban-generator@1.0.0`; pinned as an exact `devDependency` in `AS-11`) rather than the retired in-repo `scripts/sync-kanban-status.mjs`; ticket **content** moved out of the board payload into **`docs/kanban-content.json`** (headers — including `phase`, now derived from the `Phase N` section headings, and blocked-by — are read from this file); the board is now a single self-contained file, so the ~2.9 MB vendored React/Babel runtime and `vendor/` are removed and the `AS-02` offline guarantee holds with zero dependencies. `npm run lint:kanban` is the generator's `--check` drift-gate; `npm run lint:kanban-content` is unchanged. Every card, column and summary count is identical to v19 — **5 Done / 46 Parked**, same phase/priority/type distribution — a mechanism change; no contract, stub, test, ADR posture or ticket scope changed. v19 — **`AS-10`: the v1 code review's actionable findings are closed.** The project's first formal review is in [`.review/`](../.review/CODE_REVIEW_CLAUDE_Opus_5_v1_20260818T1017Z/00_CODE_REVIEW_CLAUDE_Opus_5_v1_20260818T1017Z.md). Its **HIGH** finding was that the drift gate does not block merges while three service READMEs claimed it did; the owner chose to **correct the documentation rather than promote the check**, so the mechanical gap stays open by decision and is recorded as such. Also: the 21 Gherkin scenarios are now described as validated-but-not-executed, and the gherkin toolchain is bumped two majors — **at the time of `AS-10` (2026-08-18), `npm audit` moved from 3 moderate to 0**. Documentation and a dev-only dependency bump; no contract, stub, test assertion, ADR or ticket scope changed. v18 — **`AS-09`: the implementation Kanban is published** at https://gbrooks1970.github.io/auth-separation/, and the board gained a **`Parked` column** so that 46 out-of-scope tickets no longer render inside Backlog and read as an unfinished project. Runtime files only; the `AS-02` offline guarantee is intact in the published copy (51 cards, zero console errors, zero external requests). Raised and resolved **after** closure and recorded as a reopening rather than done quietly — portfolio presentation, not programme work: no contract, stub, test or ticket scope changed. v17 — **`AUTH-022` is Done and the bounded slice is COMPLETE.** All three server stubs are generated, built, tested and served: **36 operations across three services, every one returning 501**, from three OpenAPI contracts that named no language, framework or generator. `ADR-0005`'s posture is **fulfilled** — the specifications are demonstrably complete and coherent enough to generate a compiling service skeleton, which is the one piece of evidence a contracts-only repository cannot show. **101 tests across three suites** (expanded to 112 in `AS-11`). The remaining **46 tickets stay Parked**; unparking needs an explicit decision superseding `ADR-0005`, and a dependency resolving is not one. Programme now reads **5 Done / 0 Ready / 46 Parked** — **no ticket is startable, by design, and the project is at a natural resting point.** v16 — **`AUTH-021` is Done: the AuthZ server stub is generated, built, tested and served.** Fourteen operations, all returning 501. The generator configuration, the implementation generator and the CI lane were reused unchanged from `AUTH-020`. Two contract shapes AuthN did not have were resolved in generator **configuration**, never in generated output: optional query parameters ordered before required ones (`CS1737`, fixed by `generateOptionalParameters`), and templated paths whose parameters are declared at path-item level. The contract reader moved to a shared `services/testing` project rather than being copied a second time. **75 tests across two suites.** Programme now reads **4 Done / 1 Ready / 46 Parked** — only `AUTH-022` remains before the slice closes. v15 — **`AUTH-020` is Done: the AuthN server stub is generated, built, tested and served.** The first code in the repository, and it is generated — twelve operations routed, every one returning 501, with `npm run generate` as the single regeneration command. `AUTH-001`'s inherited criterion 2 is discharged with it: a second CI lane (`Build and test services`) runs `dotnet test` and publishes a build artefact. Criterion 4 (no hand-edits to generated files) is now checked in CI — CI regenerates and reports any difference (CI-reported, not merge-blocking per `AS-10`). The tests read the contract rather than a copied list, so a specification change that is not regenerated fails the suite, and the spike's DTO-fidelity measurement is permanent. Programme now reads **3 Done / 2 Ready / 46 Parked**. v14 — **the Kanban's ticket content is now gated too.** `npm run lint:kanban-content` is a sixth `verify` leg: a decision that changes a ticket's criteria declares `**Amends tickets:**` in its ADR, and every ticket it names must cite that ADR; every ADR a ticket cites must exist. Closes the gap that let `AUTH-020` sit with four acceptance criteria while this file said five. v13 — **`AUTH-020`'s DTO-fidelity spike PASSED**, so `ADR-0006` is confirmed and no longer provisional: NSwag 14.7.1 parses the 3.1 contracts, generates 18/18 object schemas (21 named minus 3 scalar aliases; recorded as 17/17 in the original spike table and corrected in `AS-11`) with zero property mismatches and 12/12 operations, compiles clean, and serves all 12 endpoints as 501. `AUTH-020` itself is **not started** — no service code exists yet. Four operational findings are recorded in `ADR-0006`. v12 — **implementation stack chosen: C# / .NET 9 + ASP.NET Core** (`ADR-0006`), then provisional until the spike proved it. Chosen because `dotnet build`/`dotnet test` discharge `AUTH-001`'s inherited criterion 2 unambiguously and ASP.NET Core stubs return 501 by default; the OpenAPI 3.1 concern proved illusory (the specs use no 3.1-only constructs) and no JDK is installed. v11 — **implementation posture decided: a bounded slice** (`ADR-0005`). The project implements the three generated server stubs (`AUTH-020`..`AUTH-022`) to prove the specifications produce working code, and **parks the remaining 46 tickets** — including `AUTH-002`, `AUTH-005` and `AUTH-084`. Parked tickets no longer derive to Ready however their dependencies resolve, so the board stops advertising work the project has decided not to do. Programme now reads **2 Done / 3 Ready / 46 Parked**. v10 — **Kanban status is now generated** (`ADR-0004`): `npm run kanban:sync` recomputes every card's column from this file plus the dependency graph, and `npm run lint:kanban` guards it as the fifth `verify` leg. No item changed status; the closure procedure in Maintenance Notes did. v9 — **`AUTH-006` is Done** (`ADR-0003`): closed against the existing `npm run verify` toolchain rather than the specific tools its April criteria named. Four of five criteria met — one, a build-failing house-style ruleset, **deliberately declined** because it contradicts the standing decision that specifications are not reshaped to satisfy a linter. Unblocks `AUTH-020`, `AUTH-021`, `AUTH-022`. v8 — **`AUTH-001` is Done** (PR [#6](https://github.com/GBrooks1970/auth-separation/pull/6), merged `8322ea9`): monorepo layout with the contracts moved into `specs/`, `.github/CODEOWNERS`, a live branch ruleset on `main`, and a CI secrets policy enforced by a fourth `npm run verify` leg. Two decisions recorded as `ADR-0001` and `ADR-0002`; its "test / build artefact" criterion is deferred to `AUTH-020` by owner decision. This unblocks `AUTH-002`, `AUTH-005` and `AUTH-006`. v7 added the landing presence to the AS-04 record. **Zero outstanding `AS-nn` items.**
+**Last Updated:** 2026-12-21
+**Based on:** `docs/kanban-content.json`, `auth-separation_implementation-kanban_v1.html` (generated by `portfolio-kanban-generator@1.0.0`, 51 tickets across 8 phases), and the README production-readiness checklist
 
 This backlog tracks two distinct bodies of work: the **portfolio-integration items** (`AS-nn`) that make this
 repository a first-class portfolio project, and the **implementation programme** (`AUTH-nnn`) that builds the
@@ -62,11 +66,13 @@ returning 501 are not a working auth system**. The repository's first commit
 now protected against force-push and deletion by the `main` ruleset.
 
 Published at **https://github.com/GBrooks1970/auth-separation** (public, MIT), registered in the portfolio
-(`presentation_role: methodology`, gates `npm run verify` and `dotnet test AuthSeparation.sln`), listed on the public landing page, and with
-`WORKLIST_auth-separation.md` tracked at the portfolio root.
+(`presentation_role: methodology`, gates `npm run verify`, `dotnet test AuthSeparation.sln`, CI-reported
+`npm run lint:generated`, and `npm run audit:deps`), listed on the public landing page, and with
+`WORKLIST_auth-separation.md` retired to `worklist-archive/` at the portfolio root on closure.
 
-**Portfolio integration is complete.** `AS-01`..`AS-10` are all closed, and the implementation programme is
-complete to the boundary `ADR-0005` set for it. **Nothing is outstanding.**
+**Portfolio integration is complete.** `AS-01`..`AS-06` and `AS-09`..`AS-11` (`9` resolved items; `AS-07` and
+`AS-08` were never assigned) are all closed, and the implementation programme is complete to the boundary
+`ADR-0005` set for it. **Nothing is outstanding.**
 
 **Implementation posture — a bounded slice (`ADR-0005`, 2026-08-15).** This project implements
 `AUTH-020`, `AUTH-021` and `AUTH-022` — a generated server stub per OpenAPI contract — and **nothing
@@ -107,12 +113,13 @@ Recorded explicitly so a successor does not read these as omissions:
    items carry real scored breakdowns.
 2. **`AUTH-nnn` items carry no effort estimates.** The Kanban does not record any. Estimate at the point
    a ticket is picked up, and record the actual in the implementation log.
-3. **Full ticket detail lives in the Kanban, not here.** Each `AUTH-nnn` ticket has a description,
-   3–5 acceptance criteria, a spec rationale, and a `blocks` list in
-   `auth-separation_implementation-kanban_v1.html`. This backlog carries identity, ordering, dependency
-   and status; the Kanban carries the body. **Sync rule:** this file is the source of truth for *status*;
-   the Kanban is the source of truth for *content*. When a ticket's status changes, update this file — and
-   only regenerate the Kanban's `payload-tickets` status field when doing a deliberate board refresh.
+3. **Full ticket detail lives in `docs/kanban-content.json`, not here.** Each `AUTH-nnn` ticket has a
+   description, 3–5 acceptance criteria, a spec rationale, and assignee metadata in
+   [`docs/kanban-content.json`](kanban-content.json), while this backlog carries identity, ordering, phase,
+   `blockedBy` dependencies and status. **Sync rule:** this file is the source of truth for *status* and
+   headers; `docs/kanban-content.json` is the source of truth for *content*; and
+   `auth-separation_implementation-kanban_v1.html` is a generated offline view built from both via
+   `npm run kanban:sync` (guarded by `npm run lint:kanban`).
 
 ---
 
@@ -140,6 +147,48 @@ None outstanding.
 ### Resolved Risks
 
 _Resolved items are kept, never deleted._
+
+#### Risk #AS-11: Tranche 2 review remediation, DTO fidelity, negative controls and audit hardening (Score: 14) ✅ Resolved 2026-12-21
+
+**Trigger:** Owner-approved child plan
+[`docs/implementation-plans/2026-12-21_as-11-tranche-2-remediation-and-hardening.md`](implementation-plans/2026-12-21_as-11-tranche-2-remediation-and-hardening.md)
+(approved 2026-12-21 by Gary Brooks under umbrella `XPS-01 v1`, Decisions `D1`..`D5` option `(a)`),
+remediating actionable findings from `Antigravity_Gemini_4_v1` (`R-01`..`R-05`, `R-07` / `AS-C1`, `R-08`, `R-09`)
+and rolling out the portfolio weekly dependency-audit standard (`XPS-01` D6) without altering `ADR-0005`.
+
+- **Dependency security & D6 (`R-03`, `D6`):** Non-forcing `npm audit fix` cleared all 3 high dev-only npm
+  advisories (`brace-expansion`, `fast-uri`, `js-yaml` -> `0` prod, `0` dev, `0` `semver`). Added fail-closed
+  `scripts/check-dotnet-audit.mjs` (verifying all 7 `.NET 9` projects via `--format json`), `npm run audit:deps`,
+  [`docs/dependency-audit-policy.md`](dependency-audit-policy.md), and weekly Monday 06:00 UTC
+  `.github/workflows/dependency-audit.yml` (SHA-pinned Actions, `contents: read`, 7-day artefacts).
+- **Verdict scripts & negative controls (`AS-C1`, `R-07`):** Authorised and closed `AS-C1`. Hardened all six
+  scripts in `scripts/` (`git ls-files -z`, fail-closed unreadable tracking, `ENCRYPTED PRIVATE KEY`,
+  DocString-aware `Feature:` counting + `Rule:` scenario recursion, attribute-order-independent Kanban payload
+  regex + guarded `JSON.parse`, unmatched multi-line `public abstract` detection, `(ADR-0005 bounded slice)`
+  summary). Added zero-dependency 17-test suite `scripts/__tests__/lint-scripts.test.mjs` (`npm run test:scripts`,
+  7th leg of `npm run verify`).
+- **DTO fidelity & routing proof (`R-01`, `R-05`, `R-09`):** Enabled `generateOptionalPropertiesAsNullable: true`
+  across all three `services/*/nswag.json` files (16 optional value-type properties); refined
+  `PolicyDefinition.subjects.items` in `specs/auth-separation_authz-api_v1.yaml` (`info.version` `1.0.0 -> 1.1.0`)
+  using `properties` + `anyOf` + `not` XOR (`0` Redocly errors, `25` warnings unchanged, `17` named AuthZ
+  schemas); regenerated all six generated files cleanly; expanded `Contract.cs` and all three
+  `DtoFidelityTests.cs` suites (101 -> 112 tests); proved `GET /v1/users/me` dispatches to `GetOwnProfile` and
+  `GET /v1/users/not-a-guid` dispatches to `GetProfile` via test-only `IActionFilter` probe (zero `Program.cs`
+  edits); fixed contradictory XML comments and added `using` disposal across all `StubServesContractTests.cs`.
+- **Supply-chain & CI hardening (`R-02`, `R-08`, `R-09`):** Pinned exact `"portfolio-kanban-generator": "1.0.0"`
+  in `devDependencies` (removing runtime `npx --yes` so `npm ci && npm run verify` runs 100% offline);
+  deduplicated `dotnet tool restore` across `package.json` and `ci.yml`; pinned all GitHub Actions in `ci.yml`,
+  `pages.yml`, and `dependency-audit.yml` to 40-character commit SHAs with `timeout-minutes`,
+  `persist-credentials: false`, and safe `ci.yml` `concurrency`; published `authz-stub` and `userinfo-stub`
+  alongside `authn-stub`; removed unused `coverlet.collector`; extended `.gitignore` (`artefacts/`, `_site/`,
+  `audit-evidence/`). Required check name `Validate specifications` unchanged.
+- **Documentation reconciliation (`R-04`):** Reconciled `docs/backlog.md` (v22), `docs/project-contract.md`,
+  `auth-separation_README_v1.md`, `services/*/README.md`, `infra/README.md`, `specs/README.md`, and dated
+  errata/amendments in `ADR-0003`, `ADR-0004`, and `ADR-0006`.
+- **Not changed:** Zero business logic behind the 36 501 endpoints; `ADR-0005` boundary untouched
+  (**5 Done / 0 Ready / 46 Parked**); Kanban board HTML byte-identical.
+
+---
 
 #### Risk #AS-10: The v1 code review's actionable findings (Score: 6) ✅ Resolved 2026-08-18
 
@@ -176,8 +225,9 @@ describes the intended end state rather than the current one.
 
 **R-04 (MEDIUM) - three moderate advisories in the specification-validation toolchain.**
 `@cucumber/gherkin` `^33.1.0` -> `^42.0.1` and `@cucumber/messages` `^28.1.0` -> `^34.2.1`, clearing all
-three (`uuid` <11.1.1 reached through the dependency chain). **`npm audit` now reports 0 vulnerabilities**,
-where it previously reported 3 moderate.
+three (`uuid` <11.1.1 reached through the dependency chain). **At the time of `AS-10` (2026-08-18), `npm audit`
+reported 0 vulnerabilities**, where it previously reported 3 moderate (later transitive advisories discovered in
+December 2026 were cleared under `AS-11`).
 
 The major bump proved mechanical: `scripts/validate-gherkin.mjs` needed **no change**, because its API
 surface is four imports (`AstBuilder`, `GherkinClassicTokenMatcher`, `Parser`, `IdGenerator.uuid()`). The
@@ -322,8 +372,9 @@ OpenAPI 3.1 contracts via `@redocly/cli` (`recommended` ruleset, `redocly.yaml`)
 contract via `@asyncapi/parser`, and the Gherkin acceptance criteria via the real `@cucumber/gherkin`
 parser. Wired as `.github/workflows/ci.yml` on push, PR and manual dispatch. All three legs were
 negative-tested against deliberately broken copies to confirm each fails rather than passing vacuously.
-Errors fail the gate; style warnings (25 across the OpenAPI files, all `operation-4xx-response` and
-description rules) are reported and tolerated, so the linter does not reshape the deliverable.
+Errors fail the gate; style warnings (25 across the OpenAPI files: `22 operation-4xx-response`,
+`2 info-license`, and `1 info-license-strict` — zero description rules) are reported and tolerated, so the
+linter does not reshape the deliverable.
 
 Substantially discharges `AUTH-006` ("Wire spec linting and validation into CI"). The remaining `AS-03`
 success criterion, naming the gate in the registry row, belongs to `AS-04`.
@@ -340,7 +391,7 @@ toolchain on 2026-08-15 — see its closure record and `ADR-0003`.
 | MEDIUM (10–19) | 0 | — | — |
 | LOW (0–9) | 0 | — | — |
 | **Total Outstanding (`AS-nn`)** | **0** | **—** | none |
-| Resolved | 6 | 8–12 hrs completed | `AS-01`..`AS-06` |
+| Resolved | 9 | 12–18 hrs completed | `AS-01`..`AS-06`, `AS-09`..`AS-11` (`AS-07`/`AS-08` unassigned; `AS-C1` closed under `AS-11`) |
 
 Implementation programme (`AUTH-nnn`), counted separately and unestimated:
 
@@ -435,9 +486,9 @@ filenames, with `info.version` bumped for backwards-compatible additions.
 | Criterion | Evidence |
 |---|---|
 | 1. Stub compiles and serves all endpoints, 501 at first | `dotnet build` clean; 12/12 operations return 501, asserted per operation from the contract |
-| 2. Generated DTOs match `components.schemas` | Asserted by test for all 21 schemas: 17 object schemas property-for-property, three scalar aliases required to inline to primitives, `ValidationError` required to inherit from `Error` |
+| 2. Generated DTOs match `components.schemas` | Asserted by test for all 21 schemas: 18 object schemas property-for-property, three scalar aliases required to inline to primitives, `ValidationError` required to inherit from `Error` (expanded in `AS-11` to nested inline schemas, optional value-type nullability, and JSON round-trip checks) |
 | 3. Generator config committed, regeneration one command | `services/authn/nswag.json` + `npm run generate` |
-| 4. No hand-edits to generated files | **Enforced, not asserted** — CI regenerates and fails on any difference. Review cannot tell a regenerated file from an edited one |
+| 4. No hand-edits to generated files | **CI-reported (`AS-10`), not merge-blocking** — `Build and test services` runs `npm run lint:generated`, regenerating and reporting any difference. Review cannot tell a regenerated file from an edited one |
 | 5. CI test step and build artefact (inherited) | `Build and test services` job, above |
 
 The stub's 501 implementation is itself generated (`scripts/generate-stub-impl.mjs`) from the abstract
@@ -487,12 +538,12 @@ stub, as a profile served to the wrong caller.
 
 ### The bounded slice is complete — `ADR-0005`'s posture is fulfilled
 
-| Service | Contract | Operations | Tests |
+| Service | Contract | Operations | Tests (slice closure / `AS-11`) |
 |---|---|---:|---:|
-| AuthN | `specs/auth-separation_authn-api_v1.yaml` | 12 | 37 |
-| AuthZ | `specs/auth-separation_authz-api_v1.yaml` | 14 | 38 |
-| User Info | `specs/auth-separation_userinfo-api_v1.yaml` | 10 | 26 |
-| **Total** | | **36** | **101** |
+| AuthN | `specs/auth-separation_authn-api_v1.yaml` | 12 | 37 / 40 |
+| AuthZ | `specs/auth-separation_authz-api_v1.yaml` | 14 | 38 / 42 |
+| User Info | `specs/auth-separation_userinfo-api_v1.yaml` | 10 | 26 / 30 |
+| **Total** | | **36** | **101 / 112** |
 
 **What this evidences, precisely:** three specifications that name no language, framework or generator are
 complete and coherent enough to generate a compiling, serving service skeleton, whose DTOs match their
@@ -626,27 +677,8 @@ named. The reasoning, and one refusal, are in
 
 ### HIGH Priority
 
-1. **`AUTH-002` provision KMS and root signing keys** — the only Ready `P0`, and the gate to `AUTH-003`
-   (service mesh PKI) and the whole Phase 0 infrastructure chain. It is also the point at which the CI
-   secrets policy recorded in `infra/README.md` stops being theoretical: this is the first ticket that
-   introduces a real credential, and `ADR-0002` says OIDC federation is preferred over any long-lived key.
-
-2. **`AUTH-020` generate the AuthN server stub from OpenAPI** — the only startable ticket, and the first
-   that produces *code*. Stack is C# / .NET 9 (`ADR-0006`).
-   **The DTO-fidelity spike is done and PASSED (2026-08-15)**, so the gating risk is retired and
-   `ADR-0006` is confirmed: 17/17 object schemas with zero property mismatches, 12/12 operations, a clean
-   compile, and all 12 endpoints serving 501. The generator command of record is in `ADR-0006`.
-   **What remains is the build-out, none of which exists yet:** the `services/authn` project, the
-   committed NSwag configuration with regeneration as one command, the generated 501 implementation, a
-   test project, a build artefact, and the CI job. Apply `ADR-0006`'s four operational findings from the
-   start — in particular pinning `Microsoft.AspNetCore.Mvc.NewtonsoftJson` to `9.0.*`, which otherwise
-   fails with `NU1202`, and generating the 501 subclass rather than hand-writing 12 overrides.
-   It also **inherits `AUTH-001`'s criterion 2**: CI must gain a test step and a build artefact before
-   this can close, which means a `setup-dotnet` step. Adding a CI job will not break the `main` ruleset
-   (it pins `Validate specifications` by name), but making a build job *required* would need the ruleset
-   updated.
-   `AUTH-021` and `AUTH-022` follow, reusing the generator configuration and CI shape established here.
-   Standing rule from the first generated file: **generated stubs are never hand-edited.**
+None. Every `AUTH-nnn` ticket is either **Done** (`5`: `AUTH-001`, `AUTH-006`, `AUTH-020`, `AUTH-021`, `AUTH-022`)
+or **Parked** (`46`) under [`adr/0005-bounded-implementation-slice.md`](adr/0005-bounded-implementation-slice.md).
 
 ### Parked
 
@@ -655,23 +687,16 @@ Everything else. `AUTH-002`, `AUTH-005`, `AUTH-023` and the remaining 43 tickets
 
 ### LOW Priority
 
-None authorised. Portfolio integration is complete; everything remaining is the `AUTH-nnn` programme.
+None authorised. Portfolio integration and Tranche 2 maintenance (`AS-11`, which authorised and closed `AS-C1`
+on 2026-12-21) are complete; everything remaining in the `AUTH-nnn` programme is Parked under `ADR-0005`.
 
-**Candidate, not authorised — AS-C1: prove the specification and repository lint scripts fail on bad
-input** (suggested score 5: Security 1 + Breakage 2 + Maintenance 2). Recorded on 2026-12-13 from
-P-15 batch 2 of the portfolio
-[verdict-script survey](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/portfolio-docs/PORTFOLIO_VERDICT_SCRIPT_NEGATIVE_CONTROLS_SURVEY_2026-12-12.md),
-read at `066e883`, under the owner-approved
-[batch 2 plan](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/docs/implementation-plans/2026-12-12_p15-phase1-batch2-sort-remaining-rows.md).
-The repository has no JavaScript tests, so none of its five lint scripts is proved to fail:
-`scripts/validate-asyncapi.mjs`, `scripts/validate-gherkin.mjs` (hard-coded 21 scenarios),
-`scripts/validate-secrets.mjs` (unreadable files are skipped silently),
-`scripts/validate-kanban-content.mjs` (malformed payload JSON is an untested throw) and
-`scripts/check-generated.mjs`. Suggested: a small Node test file with one bad-input fixture per
-script. This is not programme work and does not reopen the project; it would need the owner to
-record an exception first, as `AS-09` and `AS-10` did. The survey's other rows here (the Kanban
-generator's `--check` and the Pages board grep) were closed by owner decision as a third-party
-check and a one-liner.
+**Candidate, not authorised — `AS-C2` (`R-06`): normative specification-pack contradictions outside `R-01`
+and pre-v14 ADR amendment headers.** Recorded on 2026-12-21 per `AS-11` Decision `D4` option `(a)` from the
+`Antigravity_Gemini_4_v1` code review (keeping `AS-11` narrowly bounded). Scope if ever authorised: align
+token-lifecycle Gherkin wording, architecture diagram event name (`UserCreated` -> `UserRegistered`),
+`POST /roles` -> `POST /users/{userId}/roles` prose references, AuthN `license` field, missing `specs/`
+prefixes in compliance docs, and optional `**Amends tickets:**` headers on historical `ADR-0001`..`ADR-0003`.
+This is specification hygiene, not programme work, and requires explicit owner approval before opening a PR.
 
 ---
 
@@ -680,8 +705,9 @@ check and a one-liner.
 | Sprint | Priority | Items | Total Effort | Start | End |
 |---|---|---|---|---|---|
 | Sprint 1 — portfolio integration | MEDIUM/LOW | ~~`AS-01`~~..~~`AS-06`~~ (all closed) | 0 hrs remaining | 2026-08-14 | 2026-08-15 |
-| Sprint 2 — Phase 0 foundations | HIGH | ~~`AUTH-001`~~, `AUTH-002`..`AUTH-005`, ~~`AUTH-006`~~ | not estimated | 2026-08-15 | TBD |
-| Sprint 3+ — Phases 1–7 | HIGH | `AUTH-010`..`AUTH-084` | not estimated | TBD | TBD |
+| Bounded slice (`ADR-0005`) | HIGH | ~~`AUTH-001`~~, ~~`AUTH-006`~~, ~~`AUTH-020`~~, ~~`AUTH-021`~~, ~~`AUTH-022`~~ (all Done) | complete | 2026-08-15 | 2026-08-17 |
+| Post-closure maintenance | MEDIUM/LOW | ~~`AS-09`~~, ~~`AS-10`~~, ~~`AS-11`~~ (incl. ~~`AS-C1`~~) (all closed) | 0 hrs remaining | 2026-08-18 | 2026-12-21 |
+| Remaining programme (`ADR-0005` Parked) | HIGH/MED/LOW | 46 `AUTH-nnn` tickets (`AUTH-002`..`AUTH-005`, `AUTH-010`..`AUTH-016`, `AUTH-023`, `AUTH-030`..`AUTH-084`) | Parked (out of scope) | — | — |
 
 ---
 

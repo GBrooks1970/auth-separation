@@ -35,8 +35,8 @@ public sealed class StubServesContractTests : IClassFixture<WebApplicationFactor
     [MemberData(nameof(ContractOperations))]
     public async Task Every_contract_operation_is_routed_and_returns_501(string method, string path)
     {
-        var client = _factory.CreateClient();
-        var request = new HttpRequestMessage(new HttpMethod(method), Spec.BasePath + path);
+        using var client = _factory.CreateClient();
+        using var request = new HttpRequestMessage(new HttpMethod(method), Spec.BasePath + path);
 
         // The contract's request bodies are all JSON. An empty object is enough to
         // reach the action: nothing is implemented behind it, so nothing validates.
@@ -46,7 +46,7 @@ public sealed class StubServesContractTests : IClassFixture<WebApplicationFactor
             request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
         }
 
-        var response = await client.SendAsync(request);
+        using var response = await client.SendAsync(request);
 
         Assert.Equal(HttpStatusCode.NotImplemented, response.StatusCode);
     }
@@ -64,9 +64,9 @@ public sealed class StubServesContractTests : IClassFixture<WebApplicationFactor
     {
         // The stub must serve the contract, not everything. `/login` in particular:
         // it is the path habit suggests and the contract does not have (ADR-0006).
-        var client = _factory.CreateClient();
-
-        var response = await client.PostAsync(Spec.BasePath + "/login", new StringContent(string.Empty));
+        using var client = _factory.CreateClient();
+        using var content = new StringContent(string.Empty);
+        using var response = await client.PostAsync(Spec.BasePath + "/login", content);
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }

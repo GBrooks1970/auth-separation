@@ -40,8 +40,10 @@ but the **output** path against the configuration file's directory, so the two p
 - **Optional query parameters.** `page_size` carries a schema `default` and `page_cursor` does not,
   so NSwag rendered one as a C# optional parameter and the other as required, in that order — which
   does not compile (`CS1737`). `generateOptionalParameters: true` makes it treat every non-required
-  parameter as optional and order them last. The flag is set in both services' configurations so
-  they stay copies of each other; it changes nothing for AuthN, which has no optional parameters.
+  parameter as optional and order them last. Both `generateOptionalParameters: true` and
+  `generateOptionalPropertiesAsNullable: true` (`AS-11`) are set across all three services'
+  configurations so they stay copies of each other; `generateOptionalParameters` changes nothing for
+  AuthN, which has no optional parameters.
 
 Neither is a defect in the specification. Both were fixed in generator **configuration**, never in
 generated output.
@@ -73,4 +75,5 @@ audit store** — not to a service database shared with anything else.
 ## Tickets that land here
 
 `AUTH-012`, `AUTH-013`, `AUTH-014`, `AUTH-021` onward — see
-`auth-separation_implementation-kanban_v1.html` for content and `docs/backlog.md` for status.
+`docs/kanban-content.json` for content (`auth-separation_implementation-kanban_v1.html` is the
+generated board) and `docs/backlog.md` for status.

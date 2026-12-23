@@ -60,4 +60,5 @@ allowed to do. Its compliance scope is **PCI** (`auth-separation_pci-compliance_
 ## Tickets that land here
 
 `AUTH-010`, `AUTH-011`, `AUTH-020`, `AUTH-030`, `AUTH-031` onward — see
-`auth-separation_implementation-kanban_v1.html` for content and `docs/backlog.md` for status.
+`docs/kanban-content.json` for content (`auth-separation_implementation-kanban_v1.html` is the
+generated board) and `docs/backlog.md` for status.

@@ -8,8 +8,9 @@
  * the first time a service is wired up. This turns it into an assertion that can
  * fail.
  *
- * It scans exactly what is committed — `git ls-files` — so it cannot be fooled
- * by an untracked file and needs no ignore list for `node_modules`.
+ * It scans exactly what is committed -- `git ls-files -z` -- so it cannot be
+ * fooled by an untracked file, handles filenames with spaces or non-ASCII
+ * characters without C-quoting, and needs no ignore list for `node_modules`.
  *
  * This is a second line of defence. GitHub's secret scanning and push
  * protection are enabled on the repository and catch known provider formats at
@@ -17,26 +18,28 @@
  * to this spec set (a stray `.env`, a private key pasted into a design doc).
  *
  * Detection is deliberately narrow. The specifications are full of the words
- * `password`, `token`, and `credential` — they describe an authentication
- * system — so keyword matching alone would be useless. Only high-signal
+ * `password`, `token`, and `credential` -- they describe an authentication
+ * system -- so keyword matching alone would be useless. Only high-signal
  * patterns fail the gate; see `docs/adr/0002-committed-secret-guard.md` for what
  * is deliberately out of scope.
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-/** Binary and vendored paths where a scan is meaningless or guaranteed noisy. */
-const SKIP = [/^vendor\//, /\.docx$/, /\.png$/, /\.jpg$/, /\.gif$/, /\.pdf$/, /^package-lock\.json$/];
+/** Binary and lockfile paths where a text scan is meaningless or guaranteed noisy. */
+export const SKIP = [/\.docx$/, /\.png$/, /\.jpg$/, /\.gif$/, /\.pdf$/, /^package-lock\.json$/];
 
 /**
  * High-signal patterns only. Each must be something that is a secret by its very
  * shape, not something that merely sits near a secret-sounding word.
  */
-const RULES = [
+export const RULES = [
   {
     id: 'private-key',
     description: 'PEM private key block',
-    pattern: /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----/,
+    pattern: /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP |ENCRYPTED )?PRIVATE KEY-----/,
   },
   { id: 'aws-access-key', description: 'AWS access key ID', pattern: /\bAKIA[0-9A-Z]{16}\b/ },
   {
@@ -62,49 +65,95 @@ const RULES = [
 const ENV_FILE = /(^|\/)\.env(\.|$)/;
 const ENV_ALLOWED = /(^|\/)\.env\.(example|sample|template)$/;
 
-const files = execFileSync('git', ['ls-files'], { encoding: 'utf8' })
-  .split('\n')
-  .filter(Boolean)
-  .filter((f) => !SKIP.some((s) => s.test(f)));
+export function listTrackedFiles(cwd = process.cwd(), execFn = execFileSync) {
+  return execFn('git', ['ls-files', '-z'], { cwd, encoding: 'utf8' })
+    .split('\0')
+    .filter(Boolean);
+}
 
-const findings = [];
+/**
+ * Scans a list of repository-relative tracked paths. Fails closed if any
+ * non-skipped tracked file cannot be read rather than silently skipping it.
+ */
+export function scanFiles(files, { cwd = process.cwd(), readFile = readFileSync } = {}) {
+  const scannedFiles = files.filter((f) => !SKIP.some((s) => s.test(f)));
+  const findings = [];
 
-for (const file of files) {
-  if (ENV_FILE.test(file) && !ENV_ALLOWED.test(file)) {
-    findings.push({ file, line: 0, rule: 'env-file', description: 'committed .env file' });
-  }
+  for (const file of scannedFiles) {
+    if (ENV_FILE.test(file) && !ENV_ALLOWED.test(file)) {
+      findings.push({ file, line: 0, rule: 'env-file', description: 'committed .env file' });
+    }
 
-  let content;
-  try {
-    content = readFileSync(file, 'utf8');
-  } catch {
-    continue; // unreadable or binary — nothing to assert
-  }
+    let content;
+    try {
+      content = readFile(resolve(cwd, file), 'utf8');
+    } catch (error) {
+      findings.push({
+        file,
+        line: 0,
+        rule: 'unreadable',
+        description: `unreadable tracked file (${error.code ?? error.message})`,
+      });
+      continue;
+    }
 
-  const lines = content.split(/\r?\n/);
-  for (const [i, line] of lines.entries()) {
-    for (const rule of RULES) {
-      if (rule.pattern.test(line)) {
-        findings.push({ file, line: i + 1, rule: rule.id, description: rule.description });
+    const lines = content.split(/\r?\n/);
+    for (const [i, line] of lines.entries()) {
+      for (const rule of RULES) {
+        if (rule.pattern.test(line)) {
+          findings.push({ file, line: i + 1, rule: rule.id, description: rule.description });
+        }
       }
     }
   }
+
+  return {
+    ok: findings.length === 0,
+    scannedFiles,
+    findings,
+  };
 }
 
-for (const f of findings) {
-  const at = f.line === 0 ? f.file : `${f.file}:${f.line}`;
-  console.log(`  [secret] ${at} — ${f.description} (${f.rule})`);
+export function validateSecrets({ cwd = process.cwd(), execFn = execFileSync, readFile = readFileSync } = {}) {
+  const tracked = listTrackedFiles(cwd, execFn);
+  return scanFiles(tracked, { cwd, readFile });
 }
 
-if (findings.length > 0) {
-  console.error(
-    `\ncommitted secrets: FAILED — ${findings.length} finding(s). ` +
-      `Secrets belong in the CI secrets store, never in committed config.`,
+function isMainModule(metaUrl) {
+  if (!process.argv[1]) {
+    return false;
+  }
+  try {
+    return pathToFileURL(realpathSync(process.argv[1])).href === metaUrl;
+  } catch {
+    return pathToFileURL(resolve(process.argv[1])).href === metaUrl;
+  }
+}
+
+if (isMainModule(import.meta.url)) {
+  let result;
+  try {
+    result = validateSecrets();
+  } catch (error) {
+    console.error(`committed secrets: FAILED -- could not enumerate tracked files: ${error.message}`);
+    process.exit(1);
+  }
+
+  for (const f of result.findings) {
+    const at = f.line === 0 ? f.file : `${f.file}:${f.line}`;
+    console.log(`  [secret] ${at} -- ${f.description} (${f.rule})`);
+  }
+
+  if (!result.ok) {
+    console.error(
+      `\ncommitted secrets: FAILED -- ${result.findings.length} finding(s). ` +
+        `Secrets belong in the CI secrets store, never in committed config.`,
+    );
+    process.exit(1);
+  }
+
+  console.log(
+    `committed files: no secrets -- ${result.scannedFiles.length} tracked file(s) scanned against ` +
+      `${RULES.length + 1} rule(s).`,
   );
-  process.exit(1);
 }
-
-console.log(
-  `committed files: no secrets — ${files.length} tracked file(s) scanned against ` +
-    `${RULES.length + 1} rule(s).`,
-);

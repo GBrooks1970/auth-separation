@@ -66,4 +66,5 @@ contract.
 ## Tickets that land here
 
 `AUTH-015`, `AUTH-016`, `AUTH-022` onward — see
-`auth-separation_implementation-kanban_v1.html` for content and `docs/backlog.md` for status.
+`docs/kanban-content.json` for content (`auth-separation_implementation-kanban_v1.html` is the
+generated board) and `docs/backlog.md` for status.
