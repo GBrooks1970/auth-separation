@@ -1,13 +1,13 @@
 ---
 version: 1
 created: 2026-12-23T17:51Z
-updated: 2026-12-23T19:28Z
+updated: 2026-12-23T19:29Z
 project: auth-separation
 type: implementation-plan
 item: AS-12
 status: implemented
 approved: "2026-12-23"
-approved-by: Gary Brooks
+approved-by: project owner
 merge-authority: owner
 delivered: "2026-12-23"
 delivered-by: Codex under separate owner merge authority
@@ -113,6 +113,10 @@ Revert the merge commit. The previous version returns, and with it the audit fai
 ## Owner authorisation
 
 The project owner approved version 1 on 2026-12-23, replying "Approve both" to this plan and its sibling in the other repository, with the recommended options: D1 (a) and D2 (a). The approval covers the scope above, the push and one pull request. The merge needs a separate owner decision.
+
+> On 23 December 2026 the project owner separately authorised the merge
+> of Auth #30 only, followed by CI verification and a manual dependency
+> audit of the merged revision.
 
 ## Outcome
 
