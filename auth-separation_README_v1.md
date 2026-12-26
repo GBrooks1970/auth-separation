@@ -141,7 +141,7 @@ npm run verify
 | `npm run lint:asyncapi` | The AsyncAPI 3.0 event contract | `@asyncapi/parser` |
 | `npm run lint:gherkin` | The Gherkin acceptance criteria | `@cucumber/gherkin` |
 | `npm run lint:secrets` | Every tracked file, for committed credentials | in-repo, `git ls-files` |
-| `npm run lint:kanban` | The committed Kanban board against a fresh generation | `portfolio-kanban-generator` (`1.3.0`, exact `devDependency`) drift-gate (`--check`) |
+| `npm run lint:kanban` | The committed Kanban board against a fresh generation | `portfolio-kanban-generator` (`1.4.0`, exact `devDependency`) drift-gate (`--check`) |
 | `npm run lint:kanban-content` | Ticket content against the decisions that amend it | in-repo, declared-amendment check |
 | `npm run test:scripts` | Negative-control tests proving every verdict script fails closed | in-repo, Node built-in `node:test` (`scripts/__tests__/lint-scripts.test.mjs`) |
 
