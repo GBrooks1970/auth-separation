@@ -33,7 +33,7 @@ The rest of `ADR-0004` stands: the backlog owns status, the board is generated a
 - **The protection against wrong promotions is gone.** `ADR-0004` records five tickets that a manual closure would
   have missed. If the programme resumes, readiness must be checked by hand, or the project should return to
   `auth-table`, which the generator still supports. That choice belongs with any decision to supersede `ADR-0005`.
-- The board no longer shows blocked badges, or the phase filter.
+- The board no longer shows blocked badges, or the phase and type filters.
 - `docs/kanban-content.json` and `npm run lint:kanban-content` are unchanged.
 
 ## Alternatives considered
