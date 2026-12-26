@@ -12,9 +12,10 @@ answer differs from the obvious one and the reasoning needs to survive.
 | [0001](0001-branch-protection-without-required-approvals.md) | Branch protection without required approvals | Accepted | 2026-08-15 |
 | [0002](0002-committed-secret-guard.md) | A committed-secret guard in the verify gate | Accepted | 2026-08-15 |
 | [0003](0003-spec-linting-toolchain-substitution.md) | Closing AUTH-006 on a substituted linting toolchain | Accepted | 2026-08-15 |
-| [0004](0004-kanban-status-is-generated.md) | Kanban ticket status is generated, not authored | Accepted | 2026-08-15 |
+| [0004](0004-kanban-status-is-generated.md) | Kanban ticket status is generated, not authored | Accepted; partly superseded by 0007 | 2026-08-15 |
 | [0005](0005-bounded-implementation-slice.md) | A bounded implementation slice, not the full programme | Accepted | 2026-08-15 |
 | [0006](0006-implementation-stack-dotnet.md) | C# / .NET 9 and ASP.NET Core for the generated stubs | Accepted | 2026-08-15 |
+| [0007](0007-shared-kanban-format.md) | The board uses the shared risk-block format | Accepted | 2026-12-26 |
 
 The first two were written to close `AUTH-001`: why the review half of its branch-protection criterion
 is deferred rather than bypassed, and why its secrets criterion is met with an enforced gate rather
@@ -31,7 +32,10 @@ generated server stubs to prove the specifications produce working code — and 
 rather than leaving them to advertise themselves as startable. `0006` chooses the stack that slice is
 built on, and records that the choice is provisional until a generation spike proves DTO fidelity.
 
-A theme runs through all six: each exists because the honest answer differed from the one that would
+The seventh moves the board to the format the other portfolio projects use, and records what that gives up:
+readiness is no longer worked out from dependencies.
+
+A theme runs through the first six: each exists because the honest answer differed from the one that would
 have let a box be ticked.
 
 ## Convention — declaring that a decision amends a ticket

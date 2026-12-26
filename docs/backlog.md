@@ -34,12 +34,12 @@
 > owner's decision to correct the documentation rather than promote the check.
 >
 > **No successor session is expected.** Reopening the *programme* still requires an explicit decision
-> superseding `ADR-0005`; a dependency resolving is not such a decision, and the status generator enforces
-> that.
+> superseding `ADR-0005`; a dependency resolving is not such a decision, and since `ADR-0007` no
+> status is derived from dependencies at all.
 
-**Version:** 25 · **AS-12 delivered on 23 December 2026.** `YamlDotNet` `18.1.0 -> 18.1.2` clears GHSA-r5w3-c3gf-w53h and the failing dependency audit ([plan](implementation-plans/2026-12-23_as-12-yamldotnet-advisory.md)). [#30](https://github.com/GBrooks1970/auth-separation/pull/30) merged at `aff8ae0`. [Main CI and the manual audit passed](implementation-plans/2026-12-23_as-12-yamldotnet-advisory.md#outcome). The programme is unchanged at **5 Done / 0 Ready / 46 Parked**. Version 23 — **`AS-11` merged & verified on `main` (2026-12-23):** [PR #27](https://github.com/GBrooks1970/auth-separation/pull/27) merged at `61e7e6e`; exact-head `main` [CI run `51292200235`](https://github.com/GBrooks1970/auth-separation/actions/runs/51292200235) and [Pages run `51292200387`](https://github.com/GBrooks1970/auth-separation/actions/runs/51292200387) passed, live Kanban returned HTTP `200` (`52,127` B), and the repository returned to its closed state (**5 Done / 0 Ready / 46 Parked** unchanged per `ADR-0005`). Version 22 — **`AS-11` (bounded post-closure maintenance reopening, 2026-12-21; closes `AS-C1`):** remediated all actionable findings from `Antigravity_Gemini_4_v1` (`R-01`..`R-05`, `R-07`..`R-09`) and added portfolio weekly dependency-audit automation (`XPS-01` D6). Cleared all three high dev-only npm advisories (`npm audit` 3 high -> 0, 0 `semver`), pinned exact `"portfolio-kanban-generator": "1.0.0"` in `devDependencies` (removing runtime `npx --yes` so `npm run verify` runs offline), added fail-closed `scripts/check-dotnet-audit.mjs`, `npm run audit:deps`, `docs/dependency-audit-policy.md`, and `.github/workflows/dependency-audit.yml`; hardened all six scripts in `scripts/` and added the 17-test zero-dependency negative-control suite (`npm run test:scripts`, 7th leg of `npm run verify`, closing `AS-C1`); enabled `generateOptionalPropertiesAsNullable: true` in all three `nswag.json` files and refined `PolicyDefinition.subjects.items` in `specs/auth-separation_authz-api_v1.yaml` (`info.version` `1.0.0 -> 1.1.0`), regenerating all three stubs and expanding `.NET` contract/DTO tests from 101 to 112 (including an `IActionFilter` routing proof for `GET /v1/users/me` -> `GetOwnProfile` vs `/v1/users/not-a-guid` -> `GetProfile`); hardened `.github/workflows/ci.yml` and `pages.yml` with 40-character SHA pins, timeouts, concurrency, deduplicated `dotnet tool restore`, and upload of all three stubs (`authn-stub`, `authz-stub`, `userinfo-stub`); reconciled all internal backlog and companion-doc contradictions. The `ADR-0005` boundary is unchanged (**5 Done / 0 Ready / 46 Parked**; Kanban HTML byte-identical), and the repository returns to closed upon delivery. Version 21 — **one unauthorised candidate, AS-C1, recorded under Potential Next Steps from the portfolio verdict-script survey (P-15) on 2026-12-13; the project stays closed and nothing else changed.** Version 20 — **the implementation Kanban migrated to the shared `portfolio-kanban-generator`** (`ADR-0004` amended). The board is now built by the pinned public npm package (originally via `npx portfolio-kanban-generator@1.0.0`; pinned as an exact `devDependency` in `AS-11`) rather than the retired in-repo `scripts/sync-kanban-status.mjs`; ticket **content** moved out of the board payload into **`docs/kanban-content.json`** (headers — including `phase`, now derived from the `Phase N` section headings, and blocked-by — are read from this file); the board is now a single self-contained file, so the ~2.9 MB vendored React/Babel runtime and `vendor/` are removed and the `AS-02` offline guarantee holds with zero dependencies. `npm run lint:kanban` is the generator's `--check` drift-gate; `npm run lint:kanban-content` is unchanged. Every card, column and summary count is identical to v19 — **5 Done / 46 Parked**, same phase/priority/type distribution — a mechanism change; no contract, stub, test, ADR posture or ticket scope changed. v19 — **`AS-10`: the v1 code review's actionable findings are closed.** The project's first formal review is in [`.review/`](../.review/CODE_REVIEW_CLAUDE_Opus_5_v1_20260818T1017Z/00_CODE_REVIEW_CLAUDE_Opus_5_v1_20260818T1017Z.md). Its **HIGH** finding was that the drift gate does not block merges while three service READMEs claimed it did; the owner chose to **correct the documentation rather than promote the check**, so the mechanical gap stays open by decision and is recorded as such. Also: the 21 Gherkin scenarios are now described as validated-but-not-executed, and the gherkin toolchain is bumped two majors — **at the time of `AS-10` (2026-08-18), `npm audit` moved from 3 moderate to 0**. Documentation and a dev-only dependency bump; no contract, stub, test assertion, ADR or ticket scope changed. v18 — **`AS-09`: the implementation Kanban is published** at https://gbrooks1970.github.io/auth-separation/, and the board gained a **`Parked` column** so that 46 out-of-scope tickets no longer render inside Backlog and read as an unfinished project. Runtime files only; the `AS-02` offline guarantee is intact in the published copy (51 cards, zero console errors, zero external requests). Raised and resolved **after** closure and recorded as a reopening rather than done quietly — portfolio presentation, not programme work: no contract, stub, test or ticket scope changed. v17 — **`AUTH-022` is Done and the bounded slice is COMPLETE.** All three server stubs are generated, built, tested and served: **36 operations across three services, every one returning 501**, from three OpenAPI contracts that named no language, framework or generator. `ADR-0005`'s posture is **fulfilled** — the specifications are demonstrably complete and coherent enough to generate a compiling service skeleton, which is the one piece of evidence a contracts-only repository cannot show. **101 tests across three suites** (expanded to 112 in `AS-11`). The remaining **46 tickets stay Parked**; unparking needs an explicit decision superseding `ADR-0005`, and a dependency resolving is not one. Programme now reads **5 Done / 0 Ready / 46 Parked** — **no ticket is startable, by design, and the project is at a natural resting point.** v16 — **`AUTH-021` is Done: the AuthZ server stub is generated, built, tested and served.** Fourteen operations, all returning 501. The generator configuration, the implementation generator and the CI lane were reused unchanged from `AUTH-020`. Two contract shapes AuthN did not have were resolved in generator **configuration**, never in generated output: optional query parameters ordered before required ones (`CS1737`, fixed by `generateOptionalParameters`), and templated paths whose parameters are declared at path-item level. The contract reader moved to a shared `services/testing` project rather than being copied a second time. **75 tests across two suites.** Programme now reads **4 Done / 1 Ready / 46 Parked** — only `AUTH-022` remains before the slice closes. v15 — **`AUTH-020` is Done: the AuthN server stub is generated, built, tested and served.** The first code in the repository, and it is generated — twelve operations routed, every one returning 501, with `npm run generate` as the single regeneration command. `AUTH-001`'s inherited criterion 2 is discharged with it: a second CI lane (`Build and test services`) runs `dotnet test` and publishes a build artefact. Criterion 4 (no hand-edits to generated files) is now checked in CI — CI regenerates and reports any difference (CI-reported, not merge-blocking per `AS-10`). The tests read the contract rather than a copied list, so a specification change that is not regenerated fails the suite, and the spike's DTO-fidelity measurement is permanent. Programme now reads **3 Done / 2 Ready / 46 Parked**. v14 — **the Kanban's ticket content is now gated too.** `npm run lint:kanban-content` is a sixth `verify` leg: a decision that changes a ticket's criteria declares `**Amends tickets:**` in its ADR, and every ticket it names must cite that ADR; every ADR a ticket cites must exist. Closes the gap that let `AUTH-020` sit with four acceptance criteria while this file said five. v13 — **`AUTH-020`'s DTO-fidelity spike PASSED**, so `ADR-0006` is confirmed and no longer provisional: NSwag 14.7.1 parses the 3.1 contracts, generates 18/18 object schemas (21 named minus 3 scalar aliases; recorded as 17/17 in the original spike table and corrected in `AS-11`) with zero property mismatches and 12/12 operations, compiles clean, and serves all 12 endpoints as 501. `AUTH-020` itself is **not started** — no service code exists yet. Four operational findings are recorded in `ADR-0006`. v12 — **implementation stack chosen: C# / .NET 9 + ASP.NET Core** (`ADR-0006`), then provisional until the spike proved it. Chosen because `dotnet build`/`dotnet test` discharge `AUTH-001`'s inherited criterion 2 unambiguously and ASP.NET Core stubs return 501 by default; the OpenAPI 3.1 concern proved illusory (the specs use no 3.1-only constructs) and no JDK is installed. v11 — **implementation posture decided: a bounded slice** (`ADR-0005`). The project implements the three generated server stubs (`AUTH-020`..`AUTH-022`) to prove the specifications produce working code, and **parks the remaining 46 tickets** — including `AUTH-002`, `AUTH-005` and `AUTH-084`. Parked tickets no longer derive to Ready however their dependencies resolve, so the board stops advertising work the project has decided not to do. Programme now reads **2 Done / 3 Ready / 46 Parked**. v10 — **Kanban status is now generated** (`ADR-0004`): `npm run kanban:sync` recomputes every card's column from this file plus the dependency graph, and `npm run lint:kanban` guards it as the fifth `verify` leg. No item changed status; the closure procedure in Maintenance Notes did. v9 — **`AUTH-006` is Done** (`ADR-0003`): closed against the existing `npm run verify` toolchain rather than the specific tools its April criteria named. Four of five criteria met — one, a build-failing house-style ruleset, **deliberately declined** because it contradicts the standing decision that specifications are not reshaped to satisfy a linter. Unblocks `AUTH-020`, `AUTH-021`, `AUTH-022`. v8 — **`AUTH-001` is Done** (PR [#6](https://github.com/GBrooks1970/auth-separation/pull/6), merged `8322ea9`): monorepo layout with the contracts moved into `specs/`, `.github/CODEOWNERS`, a live branch ruleset on `main`, and a CI secrets policy enforced by a fourth `npm run verify` leg. Two decisions recorded as `ADR-0001` and `ADR-0002`; its "test / build artefact" criterion is deferred to `AUTH-020` by owner decision. This unblocks `AUTH-002`, `AUTH-005` and `AUTH-006`. v7 added the landing presence to the AS-04 record. **Zero outstanding `AS-nn` items.**
-**Last Updated:** 2026-12-23
-**Based on:** `docs/kanban-content.json`, `auth-separation_implementation-kanban_v1.html` (generated by `portfolio-kanban-generator@1.2.1`, 51 tickets across 8 phases), and the README production-readiness checklist
+**Version:** 26 · **The backlog moved to the shared `risk-block` board format on 26 December 2026** ([`ADR-0007`](adr/0007-shared-kanban-format.md), portfolio [P-13 stage 5 plan](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/docs/implementation-plans/2026-12-26_p-13-stage-5-boards.md)). No ticket changed status: the programme is still **5 Done / 0 Ready / 46 Parked**. The board also shows the ten resolved `AS-nn` items, so it has 61 cards. Version 25 — **AS-12 delivered on 23 December 2026.** `YamlDotNet` `18.1.0 -> 18.1.2` clears GHSA-r5w3-c3gf-w53h and the failing dependency audit ([plan](implementation-plans/2026-12-23_as-12-yamldotnet-advisory.md)). [#30](https://github.com/GBrooks1970/auth-separation/pull/30) merged at `aff8ae0`. [Main CI and the manual audit passed](implementation-plans/2026-12-23_as-12-yamldotnet-advisory.md#outcome). The programme is unchanged at **5 Done / 0 Ready / 46 Parked**. Version 23 — **`AS-11` merged & verified on `main` (2026-12-23):** [PR #27](https://github.com/GBrooks1970/auth-separation/pull/27) merged at `61e7e6e`; exact-head `main` [CI run `51292200235`](https://github.com/GBrooks1970/auth-separation/actions/runs/51292200235) and [Pages run `51292200387`](https://github.com/GBrooks1970/auth-separation/actions/runs/51292200387) passed, live Kanban returned HTTP `200` (`52,127` B), and the repository returned to its closed state (**5 Done / 0 Ready / 46 Parked** unchanged per `ADR-0005`). Version 22 — **`AS-11` (bounded post-closure maintenance reopening, 2026-12-21; closes `AS-C1`):** remediated all actionable findings from `Antigravity_Gemini_4_v1` (`R-01`..`R-05`, `R-07`..`R-09`) and added portfolio weekly dependency-audit automation (`XPS-01` D6). Cleared all three high dev-only npm advisories (`npm audit` 3 high -> 0, 0 `semver`), pinned exact `"portfolio-kanban-generator": "1.0.0"` in `devDependencies` (removing runtime `npx --yes` so `npm run verify` runs offline), added fail-closed `scripts/check-dotnet-audit.mjs`, `npm run audit:deps`, `docs/dependency-audit-policy.md`, and `.github/workflows/dependency-audit.yml`; hardened all six scripts in `scripts/` and added the 17-test zero-dependency negative-control suite (`npm run test:scripts`, 7th leg of `npm run verify`, closing `AS-C1`); enabled `generateOptionalPropertiesAsNullable: true` in all three `nswag.json` files and refined `PolicyDefinition.subjects.items` in `specs/auth-separation_authz-api_v1.yaml` (`info.version` `1.0.0 -> 1.1.0`), regenerating all three stubs and expanding `.NET` contract/DTO tests from 101 to 112 (including an `IActionFilter` routing proof for `GET /v1/users/me` -> `GetOwnProfile` vs `/v1/users/not-a-guid` -> `GetProfile`); hardened `.github/workflows/ci.yml` and `pages.yml` with 40-character SHA pins, timeouts, concurrency, deduplicated `dotnet tool restore`, and upload of all three stubs (`authn-stub`, `authz-stub`, `userinfo-stub`); reconciled all internal backlog and companion-doc contradictions. The `ADR-0005` boundary is unchanged (**5 Done / 0 Ready / 46 Parked**; Kanban HTML byte-identical), and the repository returns to closed upon delivery. Version 21 — **one unauthorised candidate, AS-C1, recorded under Potential Next Steps from the portfolio verdict-script survey (P-15) on 2026-12-13; the project stays closed and nothing else changed.** Version 20 — **the implementation Kanban migrated to the shared `portfolio-kanban-generator`** (`ADR-0004` amended). The board is now built by the pinned public npm package (originally via `npx portfolio-kanban-generator@1.0.0`; pinned as an exact `devDependency` in `AS-11`) rather than the retired in-repo `scripts/sync-kanban-status.mjs`; ticket **content** moved out of the board payload into **`docs/kanban-content.json`** (headers — including `phase`, now derived from the `Phase N` section headings, and blocked-by — are read from this file); the board is now a single self-contained file, so the ~2.9 MB vendored React/Babel runtime and `vendor/` are removed and the `AS-02` offline guarantee holds with zero dependencies. `npm run lint:kanban` is the generator's `--check` drift-gate; `npm run lint:kanban-content` is unchanged. Every card, column and summary count is identical to v19 — **5 Done / 46 Parked**, same phase/priority/type distribution — a mechanism change; no contract, stub, test, ADR posture or ticket scope changed. v19 — **`AS-10`: the v1 code review's actionable findings are closed.** The project's first formal review is in [`.review/`](../.review/CODE_REVIEW_CLAUDE_Opus_5_v1_20260818T1017Z/00_CODE_REVIEW_CLAUDE_Opus_5_v1_20260818T1017Z.md). Its **HIGH** finding was that the drift gate does not block merges while three service READMEs claimed it did; the owner chose to **correct the documentation rather than promote the check**, so the mechanical gap stays open by decision and is recorded as such. Also: the 21 Gherkin scenarios are now described as validated-but-not-executed, and the gherkin toolchain is bumped two majors — **at the time of `AS-10` (2026-08-18), `npm audit` moved from 3 moderate to 0**. Documentation and a dev-only dependency bump; no contract, stub, test assertion, ADR or ticket scope changed. v18 — **`AS-09`: the implementation Kanban is published** at https://gbrooks1970.github.io/auth-separation/, and the board gained a **`Parked` column** so that 46 out-of-scope tickets no longer render inside Backlog and read as an unfinished project. Runtime files only; the `AS-02` offline guarantee is intact in the published copy (51 cards, zero console errors, zero external requests). Raised and resolved **after** closure and recorded as a reopening rather than done quietly — portfolio presentation, not programme work: no contract, stub, test or ticket scope changed. v17 — **`AUTH-022` is Done and the bounded slice is COMPLETE.** All three server stubs are generated, built, tested and served: **36 operations across three services, every one returning 501**, from three OpenAPI contracts that named no language, framework or generator. `ADR-0005`'s posture is **fulfilled** — the specifications are demonstrably complete and coherent enough to generate a compiling service skeleton, which is the one piece of evidence a contracts-only repository cannot show. **101 tests across three suites** (expanded to 112 in `AS-11`). The remaining **46 tickets stay Parked**; unparking needs an explicit decision superseding `ADR-0005`, and a dependency resolving is not one. Programme now reads **5 Done / 0 Ready / 46 Parked** — **no ticket is startable, by design, and the project is at a natural resting point.** v16 — **`AUTH-021` is Done: the AuthZ server stub is generated, built, tested and served.** Fourteen operations, all returning 501. The generator configuration, the implementation generator and the CI lane were reused unchanged from `AUTH-020`. Two contract shapes AuthN did not have were resolved in generator **configuration**, never in generated output: optional query parameters ordered before required ones (`CS1737`, fixed by `generateOptionalParameters`), and templated paths whose parameters are declared at path-item level. The contract reader moved to a shared `services/testing` project rather than being copied a second time. **75 tests across two suites.** Programme now reads **4 Done / 1 Ready / 46 Parked** — only `AUTH-022` remains before the slice closes. v15 — **`AUTH-020` is Done: the AuthN server stub is generated, built, tested and served.** The first code in the repository, and it is generated — twelve operations routed, every one returning 501, with `npm run generate` as the single regeneration command. `AUTH-001`'s inherited criterion 2 is discharged with it: a second CI lane (`Build and test services`) runs `dotnet test` and publishes a build artefact. Criterion 4 (no hand-edits to generated files) is now checked in CI — CI regenerates and reports any difference (CI-reported, not merge-blocking per `AS-10`). The tests read the contract rather than a copied list, so a specification change that is not regenerated fails the suite, and the spike's DTO-fidelity measurement is permanent. Programme now reads **3 Done / 2 Ready / 46 Parked**. v14 — **the Kanban's ticket content is now gated too.** `npm run lint:kanban-content` is a sixth `verify` leg: a decision that changes a ticket's criteria declares `**Amends tickets:**` in its ADR, and every ticket it names must cite that ADR; every ADR a ticket cites must exist. Closes the gap that let `AUTH-020` sit with four acceptance criteria while this file said five. v13 — **`AUTH-020`'s DTO-fidelity spike PASSED**, so `ADR-0006` is confirmed and no longer provisional: NSwag 14.7.1 parses the 3.1 contracts, generates 18/18 object schemas (21 named minus 3 scalar aliases; recorded as 17/17 in the original spike table and corrected in `AS-11`) with zero property mismatches and 12/12 operations, compiles clean, and serves all 12 endpoints as 501. `AUTH-020` itself is **not started** — no service code exists yet. Four operational findings are recorded in `ADR-0006`. v12 — **implementation stack chosen: C# / .NET 9 + ASP.NET Core** (`ADR-0006`), then provisional until the spike proved it. Chosen because `dotnet build`/`dotnet test` discharge `AUTH-001`'s inherited criterion 2 unambiguously and ASP.NET Core stubs return 501 by default; the OpenAPI 3.1 concern proved illusory (the specs use no 3.1-only constructs) and no JDK is installed. v11 — **implementation posture decided: a bounded slice** (`ADR-0005`). The project implements the three generated server stubs (`AUTH-020`..`AUTH-022`) to prove the specifications produce working code, and **parks the remaining 46 tickets** — including `AUTH-002`, `AUTH-005` and `AUTH-084`. Parked tickets no longer derive to Ready however their dependencies resolve, so the board stops advertising work the project has decided not to do. Programme now reads **2 Done / 3 Ready / 46 Parked**. v10 — **Kanban status is now generated** (`ADR-0004`): `npm run kanban:sync` recomputes every card's column from this file plus the dependency graph, and `npm run lint:kanban` guards it as the fifth `verify` leg. No item changed status; the closure procedure in Maintenance Notes did. v9 — **`AUTH-006` is Done** (`ADR-0003`): closed against the existing `npm run verify` toolchain rather than the specific tools its April criteria named. Four of five criteria met — one, a build-failing house-style ruleset, **deliberately declined** because it contradicts the standing decision that specifications are not reshaped to satisfy a linter. Unblocks `AUTH-020`, `AUTH-021`, `AUTH-022`. v8 — **`AUTH-001` is Done** (PR [#6](https://github.com/GBrooks1970/auth-separation/pull/6), merged `8322ea9`): monorepo layout with the contracts moved into `specs/`, `.github/CODEOWNERS`, a live branch ruleset on `main`, and a CI secrets policy enforced by a fourth `npm run verify` leg. Two decisions recorded as `ADR-0001` and `ADR-0002`; its "test / build artefact" criterion is deferred to `AUTH-020` by owner decision. This unblocks `AUTH-002`, `AUTH-005` and `AUTH-006`. v7 added the landing presence to the AS-04 record. **Zero outstanding `AS-nn` items.**
+**Last Updated:** 2026-12-26
+**Based on:** `docs/kanban-content.json`, `auth-separation_implementation-kanban_v1.html` (generated by `portfolio-kanban-generator@1.3.0`, 51 programme tickets and 10 `AS-nn` items), and the README production-readiness checklist
 
 This backlog tracks two distinct bodies of work: the **portfolio-integration items** (`AS-nn`) that make this
 repository a first-class portfolio project, and the **implementation programme** (`AUTH-nnn`) that builds the
@@ -109,8 +109,8 @@ Recorded explicitly so a successor does not read these as omissions:
 1. **`AUTH-nnn` items carry the spec set's own `P0`/`P1`/`P2` priority, not a three-axis score.** They are
    planned build work, not remediation risks; inventing Security/Breakage/Maintenance numbers for 51
    unbuilt tickets would fabricate precision the source does not have. The HIGH/MEDIUM/LOW column is a
-   derived view for portfolio tooling, mapped `P0 → HIGH`, `P1 → MEDIUM`, `P2 → LOW`. Only the `AS-nn`
-   items carry real scored breakdowns.
+   derived view for portfolio tooling, mapped `P0 → HIGH`, `P1 → MEDIUM`, `P2 → LOW`. Their headings
+   say `Score: n/a`. Only `AS-nn` items carry real scores.
 2. **`AUTH-nnn` items carry no effort estimates.** The Kanban does not record any. Estimate at the point
    a ticket is picked up, and record the actual in the implementation log.
 3. **Full ticket detail lives in `docs/kanban-content.json`, not here.** Each `AUTH-nnn` ticket has a
@@ -148,7 +148,19 @@ None outstanding.
 
 _Resolved items are kept, never deleted._
 
-#### Risk #AS-11: Tranche 2 review remediation, DTO fidelity, negative controls and audit hardening (Score: 14) ✅ Resolved 2026-12-21
+#### Risk AS-12: Clear the YamlDotNet advisory that fails the dependency audit — Score: n/a
+
+**Status:** COMPLETE — ✅ Resolved 2026-12-23
+
+**Resolution:** `YamlDotNet` `18.1.0 -> 18.1.2`, a test-only change, merged in
+[#30](https://github.com/GBrooks1970/auth-separation/pull/30) at `aff8ae0`
+([plan](implementation-plans/2026-12-23_as-12-yamldotnet-advisory.md)). It was never scored, and none is added
+now. Its known limit is under [Potential Next Steps](#potential-next-steps). This record was added on 2026-12-26 so
+that the board shows the item.
+
+#### Risk AS-11: Tranche 2 review remediation, DTO fidelity, negative controls and audit hardening — Score: 14
+
+**Status:** COMPLETE — ✅ Resolved 2026-12-21
 
 **Trigger:** Owner-approved child plan
 [`docs/implementation-plans/2026-12-21_as-11-tranche-2-remediation-and-hardening.md`](implementation-plans/2026-12-21_as-11-tranche-2-remediation-and-hardening.md)
@@ -190,7 +202,9 @@ and rolling out the portfolio weekly dependency-audit standard (`XPS-01` D6) wit
 
 ---
 
-#### Risk #AS-10: The v1 code review's actionable findings (Score: 6) ✅ Resolved 2026-08-18
+#### Risk AS-10: The v1 code review's actionable findings — Score: 6
+
+**Status:** COMPLETE — ✅ Resolved 2026-08-18
 
 **Trigger:** the project's first formal code review
 ([`.review/CODE_REVIEW_CLAUDE_Opus_5_v1_20260818T1017Z/`](../.review/CODE_REVIEW_CLAUDE_Opus_5_v1_20260818T1017Z/00_CODE_REVIEW_CLAUDE_Opus_5_v1_20260818T1017Z.md)),
@@ -246,7 +260,9 @@ dev-only dependency bump.
 
 ---
 
-#### Risk #AS-09: The project's one showable artefact was not published (Score: 4) ✅ Resolved 2026-08-18
+#### Risk AS-09: The project's one showable artefact was not published — Score: 4
+
+**Status:** COMPLETE — ✅ Resolved 2026-08-18
 
 **Trigger:** owner decision on 2026-08-18, after the landing entry was reviewed and found to carry no
 evidence link at all. Raised and resolved **after** closure; see the reopening note at the top of this file.
@@ -281,7 +297,9 @@ exactly where `ADR-0005` left it.
 
 ---
 
-#### Risk #AS-06: Only one of the seven feature files declares the service-running Background (Score: 5) ✅ Resolved 2026-08-15
+#### Risk AS-06: Only one of the seven feature files declares the service-running Background — Score: 5
+
+**Status:** COMPLETE — ✅ Resolved 2026-08-15
 
 **Decision:** option (a) — environment readiness is the runner's job, asserted once in a `BeforeAll`-style
 hook, not repeated as a `Background` in seven files.
@@ -297,7 +315,9 @@ Scenario count stays at **21 across 7 files** (a `Background` is not a scenario)
 and the Kanban re-rendered offline at 51 cards after the ticket edit.
 **See:** PR #4.
 
-#### Risk #AS-01: Repository is local-only and unlicensed (Score: 8) ✅ Resolved 2026-08-15
+#### Risk AS-01: Repository is local-only and unlicensed — Score: 8
+
+**Status:** COMPLETE — ✅ Resolved 2026-08-15
 
 **Resolution:** Added `LICENSE` (MIT, Gary Brooks 2026, matching the portfolio convention) with a licence
 pointer in the README, then published the repository publicly as
@@ -306,7 +326,9 @@ disclosure risk before publishing: no secrets, keys, or real hostnames — every
 `*.example.internal`.
 **See:** commit `563dd6a`.
 
-#### Risk #AS-02: Kanban board depends on three CDN scripts (Score: 12) ✅ Resolved 2026-08-15
+#### Risk AS-02: Kanban board depends on three CDN scripts — Score: 12
+
+**Status:** COMPLETE — ✅ Resolved 2026-08-15
 
 **Resolution:** Vendored React 18.2.0, ReactDOM 18.2.0 and `@babel/standalone` 7.23.9 into `vendor/` at
 exactly the versions the board already referenced, obtained via `npm pack` from the npm registry rather
@@ -326,7 +348,9 @@ was accepted rather than pre-compiling the JSX: pre-compiling would add a build 
 is that it opens from disk and works, and would replace readable inline JSX with compiled output. That
 option remains available if repository weight ever matters; the reasoning is recorded in `vendor/README.md`.
 
-#### Risk #AS-05: The acceptance feature bundles seven Features and cannot be run (Score: 11) ✅ Resolved 2026-08-15
+#### Risk AS-05: The acceptance feature bundles seven Features and cannot be run — Score: 11
+
+**Status:** COMPLETE — ✅ Resolved 2026-08-15
 
 **Resolution:** Split into seven files under `features/`, one Feature each, keeping the spec set's
 filename versioning convention (`auth-separation_acceptance-<slug>_v1.feature`). A pure restructuring:
@@ -346,7 +370,9 @@ index and prose, and five ticket bodies in the Kanban payload (`AUTH-030`, `AUTH
 Left open as `AS-06`: the `Background` sits in one file only, which the split deliberately did not change.
 **See:** PR #3.
 
-#### Risk #AS-04: Project is absent from the portfolio registry (Score: 7) ✅ Resolved 2026-08-15
+#### Risk AS-04: Project is absent from the portfolio registry — Score: 7
+
+**Status:** COMPLETE — ✅ Resolved 2026-08-15
 
 **Resolution:** Added the `registry.yml` row and regenerated the README registry table with
 `tools/render-registry.py` (12 projects); `python tools/check-library.py` passes. Added the root-tracked
@@ -365,7 +391,9 @@ pass here missed it. `data/registry-lock.json` was refreshed from the merged can
 and the methodology entry added; `check_registry_parity.py` reports 10 showcase and 2 methodology projects.
 **See:** portfolio-prompts PR #62, test-automation-portfolio PR #76, portfolio (landing) PR #33.
 
-#### Risk #AS-03: No gate command, so the project cannot be orchestrated (Score: 10) ✅ Resolved 2026-08-15
+#### Risk AS-03: No gate command, so the project cannot be orchestrated — Score: 10
+
+**Status:** COMPLETE — ✅ Resolved 2026-08-15
 
 **Resolution:** Added `npm run verify`, validating all five machine-readable artefacts — the three
 OpenAPI 3.1 contracts via `@redocly/cli` (`recommended` ruleset, `redocly.yaml`), the AsyncAPI 3.0 event
@@ -407,13 +435,284 @@ distinction matters: dependency-blocked tickets become Ready on their own as blo
 parked ones need a decision. Before this, `AUTH-002` and `AUTH-005` were reporting as Ready while being
 work the project had decided not to do.
 
-Two derivation rules, both learned the hard way and both now enforced by `npm run kanban:sync`:
+Two rules, both learned the hard way. The generator enforced them until 2026-12-26; since `ADR-0007` they are
+followed by hand:
 
 1. **Readiness is a property of the whole dependency graph**, not of the ticket that just closed.
    `AUTH-001`'s `blocks` list names four tickets; only three became Ready, because `AUTH-003` carried a
-   second blocker. Derive it; never read it off `blocks`.
-2. **Scope beats dependency-readiness.** A parked ticket never derives to Ready however its blockers
+   second blocker. Check every blocker; never read it off `blocks`.
+2. **Scope beats dependency-readiness.** A parked ticket never becomes Ready however its blockers
    resolve.
+
+---
+
+## Implementation programme tickets (`AUTH-nnn`)
+
+All 51 tickets, grouped by priority band. The [migration plan](#migration-plans) lists them by phase.
+`Score: n/a` marks them as deliberately unscored (deviation 1). `RECORDED` is the shared board format's word for
+Parked and `COMPLETE` for Done. Blockers are recorded here for the reader; the board does not use them
+([`ADR-0007`](adr/0007-shared-kanban-format.md)).
+
+### HIGH Priority (P0)
+
+#### Risk AUTH-001: Set up monorepo and CI/CD scaffolding — Score: n/a
+
+**Status:** COMPLETE — Done 2026-08-15
+**Phase:** Phase 0 — Foundations · **Type:** Foundation · **Blocked by:** none
+
+#### Risk AUTH-002: Provision KMS and root signing keys — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 0 — Foundations · **Type:** Infrastructure · **Blocked by:** `AUTH-001`
+
+#### Risk AUTH-003: Establish service mesh PKI for mTLS — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 0 — Foundations · **Type:** Infrastructure · **Blocked by:** `AUTH-001`, `AUTH-002`
+
+#### Risk AUTH-004: Stand up message bus — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 0 — Foundations · **Type:** Infrastructure · **Blocked by:** `AUTH-003`
+
+#### Risk AUTH-010: Provision credential database (AuthN) — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 1 — Databases · **Type:** Infrastructure · **Blocked by:** `AUTH-002`
+
+#### Risk AUTH-011: Migrate credential schema — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 1 — Databases · **Type:** Feature · **Blocked by:** `AUTH-010`
+
+#### Risk AUTH-012: Provision authorisation database (AuthZ) — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 1 — Databases · **Type:** Infrastructure · **Blocked by:** `AUTH-002`
+
+#### Risk AUTH-013: Migrate authorisation schema — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 1 — Databases · **Type:** Feature · **Blocked by:** `AUTH-012`
+
+#### Risk AUTH-014: Provision decision audit log store — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 1 — Databases · **Type:** Infrastructure · **Blocked by:** `AUTH-002`
+
+#### Risk AUTH-015: Provision profile database (User Info) — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 1 — Databases · **Type:** Infrastructure · **Blocked by:** `AUTH-002`
+
+#### Risk AUTH-016: Migrate profile schema with column encryption — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 1 — Databases · **Type:** Feature · **Blocked by:** `AUTH-015`
+
+#### Risk AUTH-020: Generate AuthN server stub from OpenAPI — Score: n/a
+
+**Status:** COMPLETE — Done 2026-08-17 — all five criteria, incl. the inherited one (see below)
+**Phase:** Phase 2 — Service skeletons · **Type:** Feature · **Blocked by:** `AUTH-006`
+
+#### Risk AUTH-021: Generate AuthZ server stub from OpenAPI — Score: n/a
+
+**Status:** COMPLETE — Done 2026-08-17
+**Phase:** Phase 2 — Service skeletons · **Type:** Feature · **Blocked by:** `AUTH-006`
+
+#### Risk AUTH-022: Generate User Info server stub from OpenAPI — Score: n/a
+
+**Status:** COMPLETE — Done 2026-08-17 — **closes the slice**
+**Phase:** Phase 2 — Service skeletons · **Type:** Feature · **Blocked by:** `AUTH-006`
+
+#### Risk AUTH-023: Generate event publishers and consumers from AsyncAPI — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 2 — Service skeletons · **Type:** Feature · **Blocked by:** `AUTH-004`, `AUTH-006`
+
+#### Risk AUTH-030: Implement AuthN registration — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Feature · **Blocked by:** `AUTH-011`, `AUTH-020`, `AUTH-023`
+
+#### Risk AUTH-031: Implement AuthN login and token issuance — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Feature · **Blocked by:** `AUTH-030`, `AUTH-002`
+
+#### Risk AUTH-032: Implement JWKS endpoint — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Feature · **Blocked by:** `AUTH-002`, `AUTH-020`
+
+#### Risk AUTH-033: Implement refresh token rotation — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Feature · **Blocked by:** `AUTH-031`
+
+#### Risk AUTH-036: Implement AuthZ decision check — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Feature · **Blocked by:** `AUTH-013`, `AUTH-021`
+
+#### Risk AUTH-037: Implement AuthZ role CRUD and assignment — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Feature · **Blocked by:** `AUTH-013`, `AUTH-021`
+
+#### Risk AUTH-039: Implement decision audit logging with hash chain — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Feature · **Blocked by:** `AUTH-014`, `AUTH-036`
+
+#### Risk AUTH-040: Implement User Info profile read/write — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Feature · **Blocked by:** `AUTH-016`, `AUTH-022`
+
+#### Risk AUTH-042: Implement User Info consent CRUD — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Feature · **Blocked by:** `AUTH-040`
+
+#### Risk AUTH-044: Implement User Info account deletion — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Compliance · **Blocked by:** `AUTH-040`, `AUTH-023`
+
+#### Risk AUTH-050: Implement JWT verification middleware — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 4 — Cross-service integration · **Type:** Feature · **Blocked by:** `AUTH-032`
+
+#### Risk AUTH-051: Wire event bus publishing and consumption — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 4 — Cross-service integration · **Type:** Feature · **Blocked by:** `AUTH-023`, `AUTH-031`, `AUTH-037`, `AUTH-040`
+
+#### Risk AUTH-053: Implement coordinated account deletion — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 4 — Cross-service integration · **Type:** Compliance · **Blocked by:** `AUTH-044`, `AUTH-051`
+
+#### Risk AUTH-062: Implement decision audit log immutable forwarding — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 5 — Compliance hardening · **Type:** Compliance · **Blocked by:** `AUTH-039`
+
+#### Risk AUTH-070: Implement Gherkin acceptance suite — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 6 — Testing & verification · **Type:** Test · **Blocked by:** `AUTH-053`
+
+#### Risk AUTH-071: Wire Schemathesis contract verification — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 6 — Testing & verification · **Type:** Test · **Blocked by:** `AUTH-031`, `AUTH-036`, `AUTH-040`
+
+#### Risk AUTH-074: Load test AuthZ decision endpoint — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 6 — Testing & verification · **Type:** Test · **Blocked by:** `AUTH-052`
+
+#### Risk AUTH-080: Deploy chosen topology — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 7 — Production readiness · **Type:** Infrastructure · **Blocked by:** `AUTH-070`, `AUTH-071`
+
+#### Risk AUTH-081: Multi-zone redundancy — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 7 — Production readiness · **Type:** Infrastructure · **Blocked by:** `AUTH-080`
+
+#### Risk AUTH-083: Security review and sign-off — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 7 — Production readiness · **Type:** Compliance · **Blocked by:** `AUTH-070`, `AUTH-071`, `AUTH-072`, `AUTH-075`, `AUTH-082`
+
+#### Risk AUTH-084: Production launch and smoke tests — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 7 — Production readiness · **Type:** Feature · **Blocked by:** `AUTH-083`
+
+### MEDIUM Priority (P1)
+
+#### Risk AUTH-005: Set up observability stack — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 0 — Foundations · **Type:** Infrastructure · **Blocked by:** `AUTH-001`
+
+#### Risk AUTH-006: Wire spec linting and validation into CI — Score: n/a
+
+**Status:** COMPLETE — Done 2026-08-15 (`ADR-0003`)
+**Phase:** Phase 0 — Foundations · **Type:** Foundation · **Blocked by:** `AUTH-001`
+
+#### Risk AUTH-034: Implement password change and reset — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Feature · **Blocked by:** `AUTH-031`
+
+#### Risk AUTH-035: Implement MFA enrolment and challenge — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Feature · **Blocked by:** `AUTH-031`
+
+#### Risk AUTH-038: Implement AuthZ policy CRUD and evaluation — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Feature · **Blocked by:** `AUTH-036`
+
+#### Risk AUTH-043: Implement User Info data export — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Compliance · **Blocked by:** `AUTH-040`
+
+#### Risk AUTH-052: Implement AuthZ cache layer with event-driven invalidation — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 4 — Cross-service integration · **Type:** Feature · **Blocked by:** `AUTH-036`, `AUTH-051`
+
+#### Risk AUTH-060: Implement key rotation procedures — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 5 — Compliance hardening · **Type:** Compliance · **Blocked by:** `AUTH-002`, `AUTH-031`, `AUTH-040`
+
+#### Risk AUTH-061: Author breach response runbooks — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 5 — Compliance hardening · **Type:** Compliance · **Blocked by:** `AUTH-031`, `AUTH-040`, `AUTH-037`
+
+#### Risk AUTH-072: Implement AsyncAPI event payload verification — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 6 — Testing & verification · **Type:** Test · **Blocked by:** `AUTH-051`, `AUTH-070`
+
+#### Risk AUTH-073: Load test AuthN login storm — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 6 — Testing & verification · **Type:** Test · **Blocked by:** `AUTH-031`
+
+#### Risk AUTH-075: External penetration test — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 6 — Testing & verification · **Type:** Test · **Blocked by:** `AUTH-070`
+
+#### Risk AUTH-082: DR runbook and drill — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 7 — Production readiness · **Type:** Compliance · **Blocked by:** `AUTH-081`
+
+### LOW Priority (P2)
+
+#### Risk AUTH-041: Implement User Info preferences — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 3 — Core implementation · **Type:** Feature · **Blocked by:** `AUTH-040`
+
+#### Risk AUTH-063: Implement quarterly access review automation — Score: n/a
+
+**Status:** RECORDED — Parked — out of scope under `ADR-0005`
+**Phase:** Phase 5 — Compliance hardening · **Type:** Compliance · **Blocked by:** `AUTH-005`
 
 ---
 
@@ -439,35 +738,15 @@ filenames, with `info.version` bumped for backwards-compatible additions.
 
 ### Phase 0 — Foundations (6 tickets)
 
-| ID | Ticket | Type | Priority | Tier | Blocked by | Status |
-|---|---|---|---|---|---|---|
-| `AUTH-001` | Set up monorepo and CI/CD scaffolding | Foundation | P0 | HIGH | — | ✅ **Done** 2026-08-15 |
-| `AUTH-002` | Provision KMS and root signing keys | Infrastructure | P0 | HIGH | `AUTH-001` | Parked — out of scope under `ADR-0005` |
-| `AUTH-003` | Establish service mesh PKI for mTLS | Infrastructure | P0 | HIGH | `AUTH-001`, `AUTH-002` | Parked — out of scope under `ADR-0005` |
-| `AUTH-004` | Stand up message bus | Infrastructure | P0 | HIGH | `AUTH-003` | Parked — out of scope under `ADR-0005` |
-| `AUTH-005` | Set up observability stack | Infrastructure | P1 | MEDIUM | `AUTH-001` | Parked — out of scope under `ADR-0005` |
-| `AUTH-006` | Wire spec linting and validation into CI | Foundation | P1 | MEDIUM | `AUTH-001` | ✅ **Done** 2026-08-15 (`ADR-0003`) |
+Tickets: `AUTH-001`, `AUTH-002`, `AUTH-003`, `AUTH-004`, `AUTH-005`, `AUTH-006`.
 
 ### Phase 1 — Databases (7 tickets)
 
-| ID | Ticket | Type | Priority | Tier | Blocked by | Status |
-|---|---|---|---|---|---|---|
-| `AUTH-010` | Provision credential database (AuthN) | Infrastructure | P0 | HIGH | `AUTH-002` | Parked — out of scope under `ADR-0005` |
-| `AUTH-011` | Migrate credential schema | Feature | P0 | HIGH | `AUTH-010` | Parked — out of scope under `ADR-0005` |
-| `AUTH-012` | Provision authorisation database (AuthZ) | Infrastructure | P0 | HIGH | `AUTH-002` | Parked — out of scope under `ADR-0005` |
-| `AUTH-013` | Migrate authorisation schema | Feature | P0 | HIGH | `AUTH-012` | Parked — out of scope under `ADR-0005` |
-| `AUTH-014` | Provision decision audit log store | Infrastructure | P0 | HIGH | `AUTH-002` | Parked — out of scope under `ADR-0005` |
-| `AUTH-015` | Provision profile database (User Info) | Infrastructure | P0 | HIGH | `AUTH-002` | Parked — out of scope under `ADR-0005` |
-| `AUTH-016` | Migrate profile schema with column encryption | Feature | P0 | HIGH | `AUTH-015` | Parked — out of scope under `ADR-0005` |
+Tickets: `AUTH-010`, `AUTH-011`, `AUTH-012`, `AUTH-013`, `AUTH-014`, `AUTH-015`, `AUTH-016`.
 
 ### Phase 2 — Service skeletons (4 tickets)
 
-| ID | Ticket | Type | Priority | Tier | Blocked by | Status |
-|---|---|---|---|---|---|---|
-| `AUTH-020` | Generate AuthN server stub from OpenAPI | Feature | P0 | HIGH | `AUTH-006` | ✅ **Done** 2026-08-17 — all five criteria, incl. the inherited one (see below) |
-| `AUTH-021` | Generate AuthZ server stub from OpenAPI | Feature | P0 | HIGH | `AUTH-006` | ✅ **Done** 2026-08-17 |
-| `AUTH-022` | Generate User Info server stub from OpenAPI | Feature | P0 | HIGH | `AUTH-006` | ✅ **Done** 2026-08-17 — **closes the slice** |
-| `AUTH-023` | Generate event publishers and consumers from AsyncAPI | Feature | P0 | HIGH | `AUTH-004`, `AUTH-006` | Parked — out of scope under `ADR-0005` |
+Tickets: `AUTH-020`, `AUTH-021`, `AUTH-022`, `AUTH-023`.
 
 > **Inherited from `AUTH-001` (owner decision, 2026-08-15):** `AUTH-020` also carries `AUTH-001`'s second
 > acceptance criterion — *"CI runs on every PR: lint, **test**, build artefact"*. Only the lint third was
@@ -558,66 +837,27 @@ handling, no events, no infrastructure and no deployment. Every one of those rem
 
 **The project is now at a natural resting point.** No ticket is startable — that is the design, not a
 stall. Resuming the programme requires an explicit decision superseding `ADR-0005`; a dependency resolving
-is not such a decision, and the status generator enforces it.
+is not such a decision: statuses are authored, and nothing promotes a ticket when its blockers close (`ADR-0007`).
 
 ### Phase 3 — Core implementation (15 tickets)
 
-| ID | Ticket | Type | Priority | Tier | Blocked by | Status |
-|---|---|---|---|---|---|---|
-| `AUTH-030` | Implement AuthN registration | Feature | P0 | HIGH | `AUTH-011`, `AUTH-020`, `AUTH-023` | Parked — out of scope under `ADR-0005` |
-| `AUTH-031` | Implement AuthN login and token issuance | Feature | P0 | HIGH | `AUTH-030`, `AUTH-002` | Parked — out of scope under `ADR-0005` |
-| `AUTH-032` | Implement JWKS endpoint | Feature | P0 | HIGH | `AUTH-002`, `AUTH-020` | Parked — out of scope under `ADR-0005` |
-| `AUTH-033` | Implement refresh token rotation | Feature | P0 | HIGH | `AUTH-031` | Parked — out of scope under `ADR-0005` |
-| `AUTH-034` | Implement password change and reset | Feature | P1 | MEDIUM | `AUTH-031` | Parked — out of scope under `ADR-0005` |
-| `AUTH-035` | Implement MFA enrolment and challenge | Feature | P1 | MEDIUM | `AUTH-031` | Parked — out of scope under `ADR-0005` |
-| `AUTH-036` | Implement AuthZ decision check | Feature | P0 | HIGH | `AUTH-013`, `AUTH-021` | Parked — out of scope under `ADR-0005` |
-| `AUTH-037` | Implement AuthZ role CRUD and assignment | Feature | P0 | HIGH | `AUTH-013`, `AUTH-021` | Parked — out of scope under `ADR-0005` |
-| `AUTH-038` | Implement AuthZ policy CRUD and evaluation | Feature | P1 | MEDIUM | `AUTH-036` | Parked — out of scope under `ADR-0005` |
-| `AUTH-039` | Implement decision audit logging with hash chain | Feature | P0 | HIGH | `AUTH-014`, `AUTH-036` | Parked — out of scope under `ADR-0005` |
-| `AUTH-040` | Implement User Info profile read/write | Feature | P0 | HIGH | `AUTH-016`, `AUTH-022` | Parked — out of scope under `ADR-0005` |
-| `AUTH-041` | Implement User Info preferences | Feature | P2 | LOW | `AUTH-040` | Parked — out of scope under `ADR-0005` |
-| `AUTH-042` | Implement User Info consent CRUD | Feature | P0 | HIGH | `AUTH-040` | Parked — out of scope under `ADR-0005` |
-| `AUTH-043` | Implement User Info data export | Compliance | P1 | MEDIUM | `AUTH-040` | Parked — out of scope under `ADR-0005` |
-| `AUTH-044` | Implement User Info account deletion | Compliance | P0 | HIGH | `AUTH-040`, `AUTH-023` | Parked — out of scope under `ADR-0005` |
+Tickets: `AUTH-030`, `AUTH-031`, `AUTH-032`, `AUTH-033`, `AUTH-034`, `AUTH-035`, `AUTH-036`, `AUTH-037`, `AUTH-038`, `AUTH-039`, `AUTH-040`, `AUTH-041`, `AUTH-042`, `AUTH-043`, `AUTH-044`.
 
 ### Phase 4 — Cross-service integration (4 tickets)
 
-| ID | Ticket | Type | Priority | Tier | Blocked by | Status |
-|---|---|---|---|---|---|---|
-| `AUTH-050` | Implement JWT verification middleware | Feature | P0 | HIGH | `AUTH-032` | Parked — out of scope under `ADR-0005` |
-| `AUTH-051` | Wire event bus publishing and consumption | Feature | P0 | HIGH | `AUTH-023`, `AUTH-031`, `AUTH-037`, `AUTH-040` | Parked — out of scope under `ADR-0005` |
-| `AUTH-052` | Implement AuthZ cache layer with event-driven invalidation | Feature | P1 | MEDIUM | `AUTH-036`, `AUTH-051` | Parked — out of scope under `ADR-0005` |
-| `AUTH-053` | Implement coordinated account deletion | Compliance | P0 | HIGH | `AUTH-044`, `AUTH-051` | Parked — out of scope under `ADR-0005` |
+Tickets: `AUTH-050`, `AUTH-051`, `AUTH-052`, `AUTH-053`.
 
 ### Phase 5 — Compliance hardening (4 tickets)
 
-| ID | Ticket | Type | Priority | Tier | Blocked by | Status |
-|---|---|---|---|---|---|---|
-| `AUTH-060` | Implement key rotation procedures | Compliance | P1 | MEDIUM | `AUTH-002`, `AUTH-031`, `AUTH-040` | Parked — out of scope under `ADR-0005` |
-| `AUTH-061` | Author breach response runbooks | Compliance | P1 | MEDIUM | `AUTH-031`, `AUTH-040`, `AUTH-037` | Parked — out of scope under `ADR-0005` |
-| `AUTH-062` | Implement decision audit log immutable forwarding | Compliance | P0 | HIGH | `AUTH-039` | Parked — out of scope under `ADR-0005` |
-| `AUTH-063` | Implement quarterly access review automation | Compliance | P2 | LOW | `AUTH-005` | Parked — out of scope under `ADR-0005` |
+Tickets: `AUTH-060`, `AUTH-061`, `AUTH-062`, `AUTH-063`.
 
 ### Phase 6 — Testing & verification (6 tickets)
 
-| ID | Ticket | Type | Priority | Tier | Blocked by | Status |
-|---|---|---|---|---|---|---|
-| `AUTH-070` | Implement Gherkin acceptance suite | Test | P0 | HIGH | `AUTH-053` | Parked — out of scope under `ADR-0005` |
-| `AUTH-071` | Wire Schemathesis contract verification | Test | P0 | HIGH | `AUTH-031`, `AUTH-036`, `AUTH-040` | Parked — out of scope under `ADR-0005` |
-| `AUTH-072` | Implement AsyncAPI event payload verification | Test | P1 | MEDIUM | `AUTH-051`, `AUTH-070` | Parked — out of scope under `ADR-0005` |
-| `AUTH-073` | Load test AuthN login storm | Test | P1 | MEDIUM | `AUTH-031` | Parked — out of scope under `ADR-0005` |
-| `AUTH-074` | Load test AuthZ decision endpoint | Test | P0 | HIGH | `AUTH-052` | Parked — out of scope under `ADR-0005` |
-| `AUTH-075` | External penetration test | Test | P1 | MEDIUM | `AUTH-070` | Parked — out of scope under `ADR-0005` |
+Tickets: `AUTH-070`, `AUTH-071`, `AUTH-072`, `AUTH-073`, `AUTH-074`, `AUTH-075`.
 
 ### Phase 7 — Production readiness (5 tickets)
 
-| ID | Ticket | Type | Priority | Tier | Blocked by | Status |
-|---|---|---|---|---|---|---|
-| `AUTH-080` | Deploy chosen topology | Infrastructure | P0 | HIGH | `AUTH-070`, `AUTH-071` | Parked — out of scope under `ADR-0005` |
-| `AUTH-081` | Multi-zone redundancy | Infrastructure | P0 | HIGH | `AUTH-080` | Parked — out of scope under `ADR-0005` |
-| `AUTH-082` | DR runbook and drill | Compliance | P1 | MEDIUM | `AUTH-081` | Parked — out of scope under `ADR-0005` |
-| `AUTH-083` | Security review and sign-off | Compliance | P0 | HIGH | `AUTH-070`, `AUTH-071`, `AUTH-072`, `AUTH-075`, `AUTH-082` | Parked — out of scope under `ADR-0005` |
-| `AUTH-084` | Production launch and smoke tests | Feature | P0 | HIGH | `AUTH-083` | Parked — out of scope under `ADR-0005` |
+Tickets: `AUTH-080`, `AUTH-081`, `AUTH-082`, `AUTH-083`, `AUTH-084`.
 
 **Success Criteria:**
 - [ ] All 51 tickets closed.
@@ -726,10 +966,10 @@ This is specification hygiene, not programme work, and requires explicit owner a
 - This file is the source of truth for **status** and ticket headers; **`docs/kanban-content.json`** is
   the source of truth for **ticket content** (description, acceptance criteria, spec rationale, assignee).
   The Kanban HTML is generated from both. Keep the split — do not fork the detail.
-- **Closing an `AUTH-nnn` ticket is a two-step edit.** Mark it Done in the phase table here, then run
+- **Closing an `AUTH-nnn` ticket is a two-step edit.** Set its status to `COMPLETE` in its record here, then run
   `npm run kanban:sync` from the repository root. The whole board — card columns, summary counts, and
-  ticket content — is **generated** from this file plus `docs/kanban-content.json` and the dependency
-  graph (`ADR-0004`); it is not hand-edited. `npm run verify` fails (via the `npm run lint:kanban`
+  ticket content — is **generated** from this file plus `docs/kanban-content.json`
+  (`ADR-0004`, `ADR-0007`); it is not hand-edited. `npm run verify` fails (via the `npm run lint:kanban`
   drift-gate) while the committed board disagrees with a fresh generation.
 - **Changing a ticket's criteria is a different job from changing its status.** So when a decision changes
   a ticket's **acceptance criteria or spec note**: record the decision as an **ADR** (only ADRs are
@@ -740,8 +980,8 @@ This is specification hygiene, not programme work, and requires explicit owner a
   because `AUTH-001`'s deferred criterion 2 was recorded here and never carried into the board.
 - **Never promote tickets by reading the closed ticket's `blocks` list.** A ticket becomes Ready only
   when *every* entry in its `blockedBy` is Done, and the two differ often: closing `AUTH-001` promoted
-  three of the four it lists, and closing `AUTH-002` promotes five tickets spread across two phase
-  tables. Let the sync script derive it.
+  three of the four it lists, and closing `AUTH-002` would promote five tickets across two phases.
+  Nothing derives this since `ADR-0007`, so check the **Blocked by** line of every ticket.
 - Cross-reference code review findings in `.review/` once reviews begin.
 - Mark completion dates when items move to ✅ Resolved, and record effort actuals against the
   `AUTH-nnn` tickets as they close, since the source carries no estimates.

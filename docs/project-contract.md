@@ -55,15 +55,16 @@ tidiness preference.
    backwards-compatible additions; a breaking change needs a new versioned filename and a coordinated
    update to dependent specs.
 6. **`docs/backlog.md` owns ticket *status* and headers; `docs/kanban-content.json` owns ticket *content*
-   (description, acceptance, spec, assignee).** Ready-vs-Backlog is owned by neither — it is computed. The
+   (description, acceptance, spec, assignee).** Every status is authored in the backlog; none is computed. The
    board is generated from both and never hand-edited; run `npm run kanban:sync`
-   ([`adr/0004-kanban-status-is-generated.md`](adr/0004-kanban-status-is-generated.md)).
+   ([`ADR-0004`](adr/0004-kanban-status-is-generated.md), as changed by
+   [`ADR-0007`](adr/0007-shared-kanban-format.md)).
 7. **A decision that changes a ticket's acceptance criteria must be an ADR** carrying an
    `**Amends tickets:**` line — only ADRs are gate-visible to `npm run lint:kanban-content`. This is
    exactly how `AUTH-020` came to sit with four criteria while the backlog said five.
 8. **Never promote tickets by reading a closed ticket's `blocks` list.** A ticket is Ready only when
-   *every* entry in its `blockedBy` is Done. Let the generator derive it.
-9. **Scope beats dependency-readiness.** A Parked ticket never derives to Ready however its blockers
+   *every* ticket on its **Blocked by** line is Done. Nothing derives this since `ADR-0007`: check it by hand.
+9. **Scope beats dependency-readiness.** A Parked ticket never becomes Ready however its blockers
    resolve. Unparking requires an explicit decision superseding
    [`adr/0005-bounded-implementation-slice.md`](adr/0005-bounded-implementation-slice.md).
 
@@ -101,7 +102,7 @@ path and still reports success.
 
 | Artefact | Location |
 |---|---|
-| Decisions | [`adr/`](adr/) — six ADRs; `0005` and `0006` govern everything |
+| Decisions | [`adr/`](adr/) — seven ADRs; `0005` and `0006` govern everything |
 | Ticket status & headers | [`backlog.md`](backlog.md) |
 | Ticket content | [`kanban-content.json`](kanban-content.json) (`auth-separation_implementation-kanban_v1.html` is the generated offline view) |
 | Dependency audit policy | [`dependency-audit-policy.md`](dependency-audit-policy.md) |
