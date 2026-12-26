@@ -1,6 +1,7 @@
 # 0004. Kanban ticket status is generated, not authored
 
-**Status:** Accepted (amended 2026-09-07 and 2026-12-21 — see Amendments below)
+**Status:** Accepted (amended 2026-09-07 and 2026-12-21 — see Amendments below). Partly superseded by
+[`ADR-0007`](0007-shared-kanban-format.md) on 2026-12-26: Ready and Backlog are no longer derived from dependencies.
 **Date:** 2026-08-15
 
 ## Context

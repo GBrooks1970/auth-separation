@@ -13,9 +13,9 @@
     "lint:asyncapi": "node scripts/validate-asyncapi.mjs",
     "lint:gherkin": "node scripts/validate-gherkin.mjs",
     "lint:secrets": "node scripts/validate-secrets.mjs",
-    "lint:kanban": "generate-kanban --project auth-separation --dialect auth-table --check",
+    "lint:kanban": "generate-kanban --project auth-separation --dialect risk-block --check",
     "lint:kanban-content": "node scripts/validate-kanban-content.mjs",
-    "kanban:sync": "generate-kanban --project auth-separation --dialect auth-table",
+    "kanban:sync": "generate-kanban --project auth-separation --dialect risk-block",
     "restore:tools": "dotnet tool restore",
     "generate:authn:only": "dotnet nswag run services/authn/nswag.json && node scripts/generate-stub-impl.mjs services/authn/src/AuthSeparation.AuthN/Generated/AuthNController.g.cs services/authn/src/AuthSeparation.AuthN/Generated/AuthNControllerImpl.g.cs",
     "generate:authz:only": "dotnet nswag run services/authz/nswag.json && node scripts/generate-stub-impl.mjs services/authz/src/AuthSeparation.AuthZ/Generated/AuthZController.g.cs services/authz/src/AuthSeparation.AuthZ/Generated/AuthZControllerImpl.g.cs",
@@ -34,6 +34,6 @@
     "@cucumber/gherkin": "^42.0.1",
     "@cucumber/messages": "^34.2.1",
     "@redocly/cli": "^2.46.1",
-    "portfolio-kanban-generator": "1.2.1"
+    "portfolio-kanban-generator": "1.3.0"
   }
 }

@@ -1,7 +1,7 @@
 # Publishes the implementation Kanban board.
 #
-# The board is the one artefact this repository can show a visitor: 51 tickets
-# across 8 phases, with 46 of them Parked under ADR-0005. It makes the
+# The board is the one artefact this repository can show a visitor: 51 programme
+# tickets, with 46 of them Parked under ADR-0005, and the resolved portfolio items. It makes the
 # bounded-slice decision visible as a shape rather than as a claim in prose.
 #
 # Just the board. The specifications, services, tests and tooling are not
